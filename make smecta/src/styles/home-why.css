@@ -1,0 +1,57 @@
+/* "Why book a consultation" (home). Plain CSS: grid on tablet/desktop, a looping row on phones. */
+.why { background: var(--bg); }
+.why-viewport { margin-top: 48px; }
+.why-group { display: grid; gap: 20px; width: min(1120px, 100% - 40px); margin: 0 auto; padding: 0; list-style: none; align-items: start; }
+.why-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 28px 22px 20px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 16px; transition: transform var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard); }
+.why-card--open { border-color: var(--blue); }
+.why-icon { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: #eaf3fd; }
+.why-card h3 { margin-top: 18px; color: #fff; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.why-body { margin-top: 8px; color: var(--text-muted); font-size: 14px; line-height: 22px; }
+.why-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 10px; padding-inline: 12px; border-radius: 9999px; color: var(--blue-text); font-size: 13px; font-weight: 600; }
+.why-toggle svg { transition: transform var(--motion-base) var(--ease-standard); }
+.why-card--open .why-toggle svg { transform: rotate(180deg); }
+.why-toggle:focus-visible, .why-pause:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 2px; }
+/* Bonus panel: 0fr -> 1fr grid rows; hidden content is also invisible, so it leaves the tab order and the accessibility tree. */
+.why-panel { display: grid; grid-template-rows: 0fr; width: 100%; transition: grid-template-rows var(--motion-base) var(--ease-standard); }
+.why-card--open .why-panel { grid-template-rows: 1fr; }
+.why-panel > div { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s linear var(--motion-base); }
+.why-card--open .why-panel > div { visibility: visible; transition-delay: 0s; }
+.why-panel p { margin-top: 6px; padding: 12px 14px; border-radius: 10px; background: #16253b; color: #cfe3fb; font-size: 13px; line-height: 20px; }
+.why-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 20px; }
+.why-hint { color: var(--text-subtle); font-size: 13px; }
+.why-pause { min-width: 44px; min-height: 44px; padding-inline: 16px; border: 1px solid var(--border-strong); border-radius: 9999px; color: #fff; font-size: 13px; font-weight: 700; }
+.why-cta { display: flex; justify-content: center; margin-top: 36px; }
+
+@media (hover: hover) {
+  .why-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+  .why-card--open:hover { border-color: var(--blue); }
+}
+@media (min-width: 768px) {
+  .why-group { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+  .why-group[aria-hidden='true'], .why-controls { display: none; }
+  .why-cta { margin-top: 48px; }
+}
+@media (min-width: 1024px) {
+  .why-group { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1120px; }
+}
+
+/* Phones: two identical groups, each with trailing space, so -50% lands exactly on the start of the copy. */
+@media (max-width: 767px) {
+  .why-viewport { overflow: hidden; padding-inline-start: 20px; }
+  .why-track { display: flex; width: max-content; animation: why-loop 32s linear infinite; }
+  .why-track:hover, .why-track:active, .why-track:focus-within, .why-track--paused { animation-play-state: paused; }
+  .why-group { display: flex; gap: 14px; width: auto; margin: 0; padding-inline-end: 14px; }
+  .why-card { flex: none; width: 272px; }
+  .why-icon { width: 64px; height: 64px; }
+}
+@keyframes why-loop { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes why-loop-rtl { from { transform: translateX(0); } to { transform: translateX(50%); } }
+[dir='rtl'] .why-track { animation-name: why-loop-rtl; }
+
+/* Reduced motion: no loop, a plain swipeable row with snap points. */
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .why-viewport { overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: 20px; scroll-padding-inline: 20px; }
+  .why-track, [dir='rtl'] .why-track { animation: none; }
+  .why-card { scroll-snap-align: center; }
+  .why-group[aria-hidden='true'], .why-pause { display: none; }
+}

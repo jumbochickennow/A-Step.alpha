@@ -61,8 +61,8 @@ export function Home() {
       </section>
 
       <IntroSection />
-      <StorySection />
       <ServicesSection />
+      <StorySection />
       <ConsultationBand />
 
       <section id="faq" className="py-20 md:py-28">
