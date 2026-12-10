@@ -12,7 +12,9 @@ import '../styles/prices.css';
 
 type Copy = typeof en;
 const tierIds = ['standard', 'professional', 'premium'] as const;
-const prices = [6000, 32000, 97000];
+// VIP (175000 DA, 2 installments) is stored for later; while it is coming soon the page never renders it.
+const prices = [8000, 38000, 175000];
+const VIP = 2;
 
 function Mark({ coral = false }: { coral?: boolean }) {
   return <span className={`price-mark${coral ? ' price-mark--coral' : ''}`} aria-hidden="true"><i /><i /></span>;
@@ -81,11 +83,20 @@ export function Prices() {
 
     <section id="packages" className="price-packages price-container" aria-labelledby="packages-title">
       <h2 id="packages-title">{copy.packagesTitle}</h2><p className="price-countries">{copy.countries}</p><ul className="price-country-boxes" aria-label={copy.countries}>{copy.offeredCountries.map((country, index) => <li key={country} tabIndex={0} style={{ animationDelay: `${index * 70}ms` }}>{country}</li>)}</ul>
-      <div className="price-tier-grid">{copy.tiers.map((tier, i) => <article className={`price-tier price-tier--${tierIds[i]}`} key={tierIds[i]}>
-        <div className="price-tier-label">{tier.name}</div><h3><bdi>{prices[i]}DA</bdi></h3><p className="price-payment">{i === 2 ? copy.installments : copy.upfront}</p>
-        <p className="price-audience">{tier.audience}</p><FeatureList items={tier.features} />
-        <Inquiry copy={copy} tier={i} source={`prices_${tierIds[i]}`}>{copy.inquire}</Inquiry>
-      </article>)}</div>
+      <div className="price-tier-grid">{copy.tiers.map((tier, i) => i === VIP
+        ? <article className={`price-tier price-tier--${tierIds[i]} price-tier--soon`} key={tierIds[i]}>
+          <p className="price-soon"><span aria-hidden="true">{copy.soon}</span><span className="price-sr-only">{copy.vipSoonLabel}</span></p>
+          {/* Blurred preview only: hidden from assistive tech and unreachable by keyboard. */}
+          <div className="price-tier-blur" aria-hidden="true" {...{ inert: '' }}>
+            <div className="price-tier-label">{tier.name}</div><p className="price-payment">{copy.installments}</p>
+            <p className="price-audience">{tier.audience}</p><FeatureList items={tier.features} />
+          </div>
+        </article>
+        : <article className={`price-tier price-tier--${tierIds[i]}`} key={tierIds[i]}>
+          <div className="price-tier-label">{tier.name}</div><h3><bdi>{prices[i]}DA</bdi></h3><p className="price-payment">{copy.upfront}</p>
+          <p className="price-audience">{tier.audience}</p><FeatureList items={tier.features} />
+          <Inquiry copy={copy} tier={i} source={`prices_${tierIds[i]}`}>{copy.inquire}</Inquiry>
+        </article>)}</div>
       <p className="price-booking-note">{copy.bookingNote}</p>
     </section>
 
@@ -100,8 +111,8 @@ export function Prices() {
     <section className="price-cv price-pale"><div className="price-container"><SectionHeading title={copy.cvTitle} subtitle={copy.cvSubtitle} /><p className="price-fictional">{copy.fictional}</p><div className="price-cv-labels"><span>{copy.before}</span><span>{copy.after}</span></div><CvExample before={copy.before} after={copy.after} /><ol className="price-cv-notes">{copy.cvNotes.map((note, i) => <li key={note}><span>{i + 1}</span><p>{note}</p></li>)}</ol></div></section>
 
     <section className="price-support price-container"><SectionHeading title={copy.supportTitle} subtitle={copy.supportSubtitle} /><div className="price-tabs" role="tablist" aria-label={copy.tierLabel}>{copy.tiers.map((tier, i) => <button key={tierIds[i]} type="button" role="tab" id={`price-tab-${tierIds[i]}`} aria-selected={selectedTier === i} aria-controls="price-coverage" tabIndex={selectedTier === i ? 0 : -1} onClick={() => setSelectedTier(i)} onKeyDown={event => selectWithKeyboard(event, i)}>{tier.name}</button>)}</div>
-      <div key={selectedTier} className="price-coverage" id="price-coverage" role="tabpanel" tabIndex={0} aria-labelledby={`price-tab-${tierIds[selectedTier]}`}><div className="price-coverage-heading"><h3>{copy.tiers[selectedTier].name}</h3><strong><bdi>{prices[selectedTier]}DA</bdi></strong><span>{selectedTier === 2 ? copy.installments : copy.upfront}</span></div>
-        <ul>{copy.coverageLabels.map((label, i) => { const included = selectedTier === 2 || (selectedTier === 1 && i < 3); const guidance = selectedTier === 0 && i === 2; return <li key={label}>{included || guidance ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}<div><h4>{label}</h4><p>{copy.coverage[selectedTier][i]}</p></div><span className={included || guidance ? 'price-covered' : ''}>{included ? copy.included : guidance ? copy.guidance : copy.notCovered}</span></li>; })}</ul><div className="price-coverage-action"><Inquiry copy={copy} tier={selectedTier} source="prices_coverage">{copy.request}</Inquiry><p>{copy.requestNote}</p></div>
+      <div key={selectedTier} className="price-coverage" id="price-coverage" role="tabpanel" tabIndex={0} aria-labelledby={`price-tab-${tierIds[selectedTier]}`}><div className="price-coverage-heading"><h3>{copy.tiers[selectedTier].name}</h3>{selectedTier === VIP ? <strong className="price-coverage-soon">{copy.soon}</strong> : <><strong><bdi>{prices[selectedTier]}DA</bdi></strong><span>{copy.upfront}</span></>}</div>
+        <ul>{copy.coverageLabels.map((label, i) => { const included = selectedTier === VIP || (selectedTier === 1 && i < 3); const guidance = selectedTier === 0 && i === 2; return <li key={label}>{included || guidance ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}<div><h4>{label}</h4><p>{copy.coverage[selectedTier][i]}</p></div><span className={included || guidance ? 'price-covered' : ''}>{included ? copy.included : guidance ? copy.guidance : copy.notCovered}</span></li>; })}</ul>{selectedTier !== VIP && <div className="price-coverage-action"><Inquiry copy={copy} tier={selectedTier} source="prices_coverage">{copy.request}</Inquiry><p>{copy.requestNote}</p></div>}
       </div>
     </section>
 

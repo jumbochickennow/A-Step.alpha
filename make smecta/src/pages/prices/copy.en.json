@@ -21,7 +21,9 @@
   "offeredCountries": ["Italy", "China", "Poland", "France"],
   "countries": "Countries offered",
   "upfront": "100% upfront",
-  "installments": "3 installments",
+  "installments": "2 installments",
+  "soon": "Soon",
+  "vipSoonLabel": "VIP: coming soon",
   "inquire": "Ask on WhatsApp",
   "request": "Request a slot on WhatsApp",
   "bookingNote": "Prices are in Algerian dinars. Choosing a plan opens WhatsApp with a prepared message. We reply with available slots; no payment is taken on this page.",
@@ -49,15 +51,17 @@
       ]
     },
     {
-      "name": "Premium",
+      "name": "VIP",
       "audience": "For whom: high-stakes applicants and parents wanting end-to-end delegation.",
       "features": [
         "4 milestone check-ins",
         "2× interview simulations",
-        "Complete document drafting, translation oversight & formatting",
-        "100% managed submission (Études en France / university portals)",
-        "Full visa file prep, TLScontact/VFS appointment, CROUS housing & bank account setup",
-        "Flight booking assistance, French bank account pre-opening guide & CAF subsidy filing"
+        "Complete document drafting and formatting",
+        "Sworn translation of all required documents included",
+        "University admissions handled for you: applications prepared and submitted on the official portals",
+        "Full visa file preparation and appointment booking",
+        "Housing and bank account setup guidance",
+        "Flight booking assistance and an arrival checklist"
       ]
     }
   ],
@@ -162,22 +166,22 @@
       "Your Standard session covers how to write one. The drafting is yours.",
       "You submit yourself, using the check-list from your session.",
       "Explained in your personalized quick guide; the file is not prepared for you.",
-      "Available from Premium.",
-      "Available from Premium."
+      "Available with VIP.",
+      "Available with VIP."
     ],
     [
       "Tailored motivation letters for your five chosen universities.",
       "Step-by-step submission assistance across official portals.",
       "A custom visa and proof-of-funds roadmap guide.",
-      "Available from Premium.",
-      "Available from Premium."
+      "Available with VIP.",
+      "Available with VIP."
     ],
     [
-      "Complete document drafting, translation oversight and formatting.",
-      "Managed submission through Études en France or university portals.",
-      "Full visa file preparation, appointment, housing and bank account setup.",
+      "Complete document drafting and formatting, with sworn translation of all required documents included.",
+      "University admissions handled for you on the official portals.",
+      "Full visa file preparation and appointment booking, plus housing and bank account setup guidance.",
       "Two interview simulations included.",
-      "Flight booking assistance, French bank account pre-opening guide and CAF subsidy filing."
+      "Flight booking assistance and an arrival checklist."
     ]
   ],
   "notCovered": "NOT COVERED",
