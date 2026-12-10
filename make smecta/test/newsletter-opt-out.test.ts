@@ -10,14 +10,14 @@ beforeEach(async () => {
   await applyD1Migrations(env.DB, env.TEST_MIGRATIONS);
   vi.stubGlobal('fetch', vi.fn(async () => Response.json({
     success: true,
-    hostname: 'www.astepimmigration.space',
+    hostname: 'astepimmigration.space',
     action: 'newsletter',
     challenge_ts: new Date().toISOString(),
   })));
 });
 afterEach(() => vi.unstubAllGlobals());
 
-const request = (email: string) => new Request('https://www.astepimmigration.space/api/v1/newsletter', {
+const request = (email: string) => new Request('https://astepimmigration.space/api/v1/newsletter', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
   body: JSON.stringify({ email, locale: 'fr', turnstileToken: crypto.randomUUID() }),

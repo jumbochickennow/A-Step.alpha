@@ -14,12 +14,12 @@ const ctx = { waitUntil() {} };
 describe('public Worker isolation', () => {
   it('does not serve admin pages or authentication and administration APIs', async () => {
     for (const path of ['/admin', '/admin/dashboard']) {
-      const response = await worker.fetch(new Request(`https://www.astepimmigration.space${path}`), runtimeEnv, ctx);
+      const response = await worker.fetch(new Request(`https://astepimmigration.space${path}`), runtimeEnv, ctx);
       expect(response.status, path).toBe(404);
     }
     for (const path of ['/api/v1/auth/sign-in', '/api/v1/auth/session', '/api/v1/admin/guides']) {
-      const response = await worker.fetch(new Request(`https://www.astepimmigration.space${path}`, {
-        headers: { Origin: 'https://www.astepimmigration.space' },
+      const response = await worker.fetch(new Request(`https://astepimmigration.space${path}`, {
+        headers: { Origin: 'https://astepimmigration.space' },
       }), runtimeEnv, ctx);
       expect(response.status, path).toBe(404);
     }

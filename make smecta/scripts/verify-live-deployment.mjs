@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 
-const origin = 'https://www.astepimmigration.space';
+const origin = 'https://astepimmigration.space';
 const localIndex = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
 const builtAssets = [...localIndex.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((match) => match[1]);
 assert.ok(builtAssets.length >= 2, 'The local production index must reference hashed assets');

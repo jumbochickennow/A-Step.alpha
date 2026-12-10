@@ -7,7 +7,7 @@ import { encryptPii } from '../worker/security/encryption';
 
 const identity: AdminIdentity = { id: 'review-test-admin', role: 'superadmin' };
 const request = (path: string, method = 'GET') => new Request(
-  `https://www.astepimmigration.space/api/v1/admin/${path}`, { method },
+  `https://astepimmigration.space/api/v1/admin/${path}`, { method },
 );
 
 describe('24-month data review flags', () => {

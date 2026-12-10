@@ -17,7 +17,7 @@ import { MAX_UPLOAD_BYTES } from '../worker/security/upload-limits';
 import { errorResponse, HttpError } from '../worker/http';
 
 const now = Date.now();
-const productionOrigin = 'https://www.astepimmigration.space';
+const productionOrigin = 'https://astepimmigration.space';
 const config = JSON.parse(readFileSync('wrangler.json', 'utf8')) as Record<string, unknown> & {
   workers_dev?: boolean;
   routes?: Array<{ pattern?: string; zone_name?: string }>;
@@ -62,7 +62,7 @@ const statement = {
 };
 const env = {
   TURNSTILE_SECRET_KEY: 'test-secret',
-  TURNSTILE_ALLOWED_HOSTNAMES: 'www.astepimmigration.space',
+  TURNSTILE_ALLOWED_HOSTNAMES: 'astepimmigration.space',
   ALLOWED_ORIGINS: productionOrigin,
   DB: { prepare: () => statement },
 };
@@ -78,7 +78,7 @@ const request = new Request(`${productionOrigin}/api/v1/contact`, {
 let siteverify = {
   success: true,
   challenge_ts: new Date(now).toISOString(),
-  hostname: 'www.astepimmigration.space',
+  hostname: 'astepimmigration.space',
   action: 'contact',
 };
 globalThis.fetch = (async (input: RequestInfo | URL) => {
@@ -102,18 +102,24 @@ assert.ok(!SECURITY_HEADERS['Content-Security-Policy'].includes('unsafe-eval'));
 assert.ok(!SECURITY_HEADERS['Content-Security-Policy'].includes('formsubmit'));
 assert.equal(existsSync('public/_headers'), false);
 assert.equal(applySecurityHeaders(new Response()).headers.get('X-Frame-Options'), 'DENY');
-assert.equal(httpsRedirect(new Request('http://www.astepimmigration.space/path'))?.status, 308);
+assert.equal(httpsRedirect(new Request('http://astepimmigration.space/path'))?.status, 308);
 assert.equal(httpsRedirect(new Request('http://localhost:5173/path')), null);
-// The bare apex must redirect to the canonical www host, preserving path + query, in one hop.
+// www must redirect to the canonical bare apex, preserving path + query, in one hop.
+// (Apex is canonical because Algerian ISPs block the shared IPs that www resolves to.)
 assert.equal(
-  httpsRedirect(new Request('https://astepimmigration.space/guides?country=china'))?.headers.get('location'),
-  'https://www.astepimmigration.space/guides?country=china',
+  httpsRedirect(new Request('https://www.astepimmigration.space/guides?country=china'))?.headers.get('location'),
+  'https://astepimmigration.space/guides?country=china',
 );
 assert.equal(
-  httpsRedirect(new Request('http://astepimmigration.space/'))?.headers.get('location'),
-  'https://www.astepimmigration.space/',
+  httpsRedirect(new Request('http://www.astepimmigration.space/'))?.headers.get('location'),
+  'https://astepimmigration.space/',
 );
-assert.equal(httpsRedirect(new Request('https://www.astepimmigration.space/guides')), null);
+assert.equal(
+  httpsRedirect(new Request('http://astepimmigration.space/ar/guides'))?.headers.get('location'),
+  'https://astepimmigration.space/ar/guides',
+);
+assert.equal(httpsRedirect(new Request('https://astepimmigration.space/guides')), null);
+assert.equal(httpsRedirect(new Request('https://admin.astepimmigration.space/login')), null);
 
 assert.deepEqual(resolveRateLimitPolicy(request), { name: 'contact', limit: 5, windowSeconds: 600 });
 assert.deepEqual(resolveRateLimitPolicy(new Request(`${productionOrigin}/api/v1/admin/guides`)),

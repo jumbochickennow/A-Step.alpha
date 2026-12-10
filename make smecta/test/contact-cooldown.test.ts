@@ -9,7 +9,7 @@ beforeEach(async () => {
   await applyD1Migrations(env.DB, env.TEST_MIGRATIONS);
   vi.stubGlobal('fetch', vi.fn(async () => Response.json({
     success: true,
-    hostname: 'www.astepimmigration.space',
+    hostname: 'astepimmigration.space',
     action: 'contact',
     challenge_ts: new Date().toISOString(),
   })));
@@ -20,7 +20,7 @@ const ctx = { waitUntil: (_promise: Promise<unknown>) => {} };
 const submissionCount = async (email: string) => env.DB.prepare(
   'SELECT COUNT(*) AS count FROM contact_submissions WHERE email_blind_index = ?1',
 ).bind(await createBlindIndex(email, env.BLIND_INDEX_SECRET)).first();
-const request = (email: string, ip: string, key = crypto.randomUUID()) => new Request('https://www.astepimmigration.space/api/v1/contact', {
+const request = (email: string, ip: string, key = crypto.randomUUID()) => new Request('https://astepimmigration.space/api/v1/contact', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key, 'CF-Connecting-IP': ip },
   body: JSON.stringify({

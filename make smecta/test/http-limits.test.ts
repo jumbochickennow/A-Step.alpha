@@ -36,13 +36,13 @@ describe('bounded JSON input', () => {
   });
   it('redirects old prices URLs to consultation without losing locale or query', () => {
     for (const path of ['/prices', '/fr/prices/', '/ar/prices']) {
-      const oldUrl = `https://www.astepimmigration.space${path}?ref=bookmark`;
+      const oldUrl = `https://astepimmigration.space${path}?ref=bookmark`;
       const response = consultationRedirect(new Request(oldUrl));
       expect(response?.status).toBe(308);
       expect(response?.headers.get('Location')).toBe(oldUrl.replace(/prices\/?\?/, 'consultation?'));
     }
-    expect(consultationRedirect(new Request('https://www.astepimmigration.space/consultation'))).toBeNull();
-    expect(consultationRedirect(new Request('https://www.astepimmigration.space/prices', { method: 'POST' }))).toBeNull();
+    expect(consultationRedirect(new Request('https://astepimmigration.space/consultation'))).toBeNull();
+    expect(consultationRedirect(new Request('https://astepimmigration.space/prices', { method: 'POST' }))).toBeNull();
   });
   it('redirects old About URLs to the matching homepage story section', () => {
     for (const [path, destination] of [
@@ -50,11 +50,11 @@ describe('bounded JSON input', () => {
       ['/fr/about/', '/fr/?ref=bookmark#about'],
       ['/ar/about', '/ar/?ref=bookmark#about'],
     ]) {
-      const response = aboutRedirect(new Request(`https://www.astepimmigration.space${path}?ref=bookmark`));
+      const response = aboutRedirect(new Request(`https://astepimmigration.space${path}?ref=bookmark`));
       expect(response?.status).toBe(308);
-      expect(response?.headers.get('Location')).toBe(`https://www.astepimmigration.space${destination}`);
+      expect(response?.headers.get('Location')).toBe(`https://astepimmigration.space${destination}`);
     }
-    expect(aboutRedirect(new Request('https://www.astepimmigration.space/about-us'))).toBeNull();
-    expect(aboutRedirect(new Request('https://www.astepimmigration.space/about', { method: 'POST' }))).toBeNull();
+    expect(aboutRedirect(new Request('https://astepimmigration.space/about-us'))).toBeNull();
+    expect(aboutRedirect(new Request('https://astepimmigration.space/about', { method: 'POST' }))).toBeNull();
   });
 });

@@ -12,7 +12,7 @@ const identity: AdminIdentity = { id:'resource-test-owner', role:'owner' };
 const translations = { en:{title:'Session',description:'Description'}, fr:{title:'Séance',description:'Description'}, ar:{title:'جلسة',description:'وصف'} };
 const input = (overrides = {}) => ({ slug:crypto.randomUUID(), country:'Resource', categories:['Resources'], applyUrl:'https://example.org/register', opensAt:null, deadline:'2099-12-31', featured:true, published:true, translations, ...overrides });
 function request(path:string, method = 'GET', body?: unknown) {
- return new Request(`https://www.astepimmigration.space/api/v1/${path}`, { method, headers:{'Content-Type':'application/json','Idempotency-Key':crypto.randomUUID()}, body:body === undefined ? undefined : JSON.stringify(body) });
+ return new Request(`https://astepimmigration.space/api/v1/${path}`, { method, headers:{'Content-Type':'application/json','Idempotency-Key':crypto.randomUUID()}, body:body === undefined ? undefined : JSON.stringify(body) });
 }
 async function create(value = input()) {
  const response = await adminApi(request('admin/resources','POST',value),env,identity);
@@ -55,7 +55,7 @@ describe('resource administration and expiry', () => {
  it('uploads images through guarded resource endpoints and isolates resource IDs', async () => {
   const id = await create();
   const png = Uint8Array.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a,0,0,0,0]);
-  const upload = new Request(`https://www.astepimmigration.space/api/v1/admin/resources/${id}/image`,{method:'PUT',headers:{'Content-Type':'image/png','Content-Length':String(png.byteLength),'Idempotency-Key':crypto.randomUUID()},body:png});
+  const upload = new Request(`https://astepimmigration.space/api/v1/admin/resources/${id}/image`,{method:'PUT',headers:{'Content-Type':'image/png','Content-Length':String(png.byteLength),'Idempotency-Key':crypto.randomUUID()},body:png});
   expect(() => enforceRequestEnvelope(upload)).not.toThrow();
   expect(() => enforceUploadBoundary(upload)).not.toThrow();
   const result = await adminApi(upload,env,identity);

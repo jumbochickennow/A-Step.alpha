@@ -26,7 +26,7 @@ describe('administrator sign-in lockout', () => {
       ADMIN_PASSWORD_PEPPER: PASSWORD_PEPPER,
       DB: env.DB,
     } as unknown as Env;
-    const request = (passkey: string, ip: string) => new Request('https://www.astepimmigration.space/api/v1/auth/sign-in', {
+    const request = (passkey: string, ip: string) => new Request('https://astepimmigration.space/api/v1/auth/sign-in', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': ip },
       body: JSON.stringify({ passkey }),

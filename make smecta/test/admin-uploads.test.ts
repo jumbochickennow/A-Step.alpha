@@ -9,7 +9,7 @@ import { HttpError } from '../worker/http';
 import { enforceRequestEnvelope } from '../worker/security/request-guard';
 import { enforceUploadBoundary } from '../worker/security/upload-defense';
 
-const ORIGIN = 'https://www.astepimmigration.space';
+const ORIGIN = 'https://astepimmigration.space';
 const RESOURCE_REF_SECRET = 'AwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM'; // secret-scan: allow-test-fixture
 const identity: AdminIdentity = { id: 'upload-test-admin', role: 'superadmin' };
 const translations = {
@@ -89,7 +89,7 @@ async function realWorldPdf(): Promise<Uint8Array> {
   const page = document.addPage();
   const linkAction = document.context.obj({
     S: PDFName.of('URI'),
-    URI: PDFString.of('https://www.astepimmigration.space/guides'),
+    URI: PDFString.of('https://astepimmigration.space/guides'),
   });
   const link = document.context.register(document.context.obj({
     Type: PDFName.of('Annot'),

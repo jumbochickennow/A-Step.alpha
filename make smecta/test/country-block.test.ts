@@ -7,7 +7,7 @@ const secret = () => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint
   .replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 
 function request(path: string, country?: string): Request {
-  return new Request(`https://www.astepimmigration.space${path}`, {
+  return new Request(`https://astepimmigration.space${path}`, {
     cf: country ? { country } : undefined,
   });
 }
