@@ -1,9 +1,12 @@
-import { Check } from 'lucide-react';
+import { useState } from 'react';
+import { Check, ChevronDown } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { localizedPath, useLocale } from '../../hooks/useLocale';
 import { buttonStyles } from '../common/Button';
 import { WhatsAppCTA } from '../common/WhatsAppCTA';
+import { HelpIcon, HonestIcon, PlanIcon, YouIcon } from './WhyIcons';
+import '../../styles/home-why.css';
 
 export function IntroSection() {
   const { t } = useTranslation();
@@ -81,25 +84,53 @@ export function StorySection() {
   );
 }
 
+const WHY_ITEMS = [['plan', PlanIcon], ['you', YouIcon], ['honest', HonestIcon], ['help', HelpIcon]] as const;
+type WhyKey = (typeof WHY_ITEMS)[number][0];
+
 export function ServicesSection() {
   const { t } = useTranslation();
-  const keys = ['support', 'expert', 'affordable', 'personal', 'tailored', 'roadmap'] as const;
+  const { locale } = useLocale();
+  const [openKey, setOpenKey] = useState<WhyKey | null>(null);
+  const [paused, setPaused] = useState(false);
+  const toggle = (key: WhyKey) => {
+    if (openKey !== key) setPaused(true);
+    setOpenKey(openKey === key ? null : key);
+  };
+  // The second group is a visual copy for the seamless phone loop: hidden from assistive tech, inert, never focusable.
+  const group = (copy: boolean) => (
+    <ul className="why-group" {...(copy ? { 'aria-hidden': true, inert: '' } : {})}>
+      {WHY_ITEMS.map(([key, Icon]) => {
+        const open = openKey === key;
+        const panelId = `why-panel-${key}${copy ? '-copy' : ''}`;
+        return (
+          <li key={key} className={`why-card${open ? ' why-card--open' : ''}`}>
+            <span className="why-icon"><Icon /></span>
+            <h3>{t(`home.services.items.${key}.title`)}</h3>
+            <p className="why-body">{t(`home.services.items.${key}.body`)}</p>
+            <button type="button" className="why-toggle" aria-expanded={open} aria-controls={panelId} tabIndex={copy ? -1 : undefined} onClick={() => toggle(key)}>
+              {t('home.services.more')}<ChevronDown size={16} strokeWidth={2.5} aria-hidden="true" />
+            </button>
+            <div className="why-panel" id={panelId}><div><p>{t(`home.services.items.${key}.bonus`)}</p></div></div>
+          </li>
+        );
+      })}
+    </ul>
+  );
   return (
-    <section className="container-shell py-20 md:py-28">
-      <div className="text-center">
-        <h2 className="text-3xl font-bold md:text-4xl">{t('home.services.title')}</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-ink-subtle">{t('home.services.body')}</p>
+    <section className="why py-20 md:py-28" aria-labelledby="why-title">
+      <div className="container-shell text-center">
+        <h2 id="why-title" className="text-3xl font-extrabold text-white md:text-4xl">{t('home.services.title')}</h2>
+        <p className="mx-auto mt-4 max-w-[560px] text-[15px] leading-relaxed text-[var(--text-muted)]">{t('home.services.subtitle')}</p>
       </div>
-      <div className="mx-auto mt-14 grid max-w-5xl gap-x-16 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-        {keys.map((key) => (
-          <article key={key} className="flex items-start gap-4">
-            <img src={`/assets/home/benefits/${key}.svg`} width="64" height="64" alt="" loading="lazy" decoding="async" className="aspect-square size-11 shrink-0 object-contain" />
-            <div>
-              <h3 className="text-sm font-bold">{t(`home.services.items.${key}.title`)}</h3>
-              <p className="mt-3 text-xs leading-5 text-ink-muted">{t(`home.services.items.${key}.body`)}</p>
-            </div>
-          </article>
-        ))}
+      <div className="why-viewport" role="region" aria-label={t('home.services.regionLabel')}>
+        <div className={`why-track${paused ? ' why-track--paused' : ''}`}>{group(false)}{group(true)}</div>
+      </div>
+      <div className="why-controls">
+        <span className="why-hint">{t('home.services.hint')}</span>
+        <button type="button" className="why-pause" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? t('home.services.play') : t('home.services.pause')}</button>
+      </div>
+      <div className="why-cta">
+        <Link to={localizedPath('/consultation', locale)} className={buttonStyles('primary', 'min-h-[52px] rounded-full px-7')}>{t('home.services.cta')}</Link>
       </div>
     </section>
   );

@@ -111,16 +111,35 @@
       }
     },
     "services": {
-      "eyebrow": "Nos services",
-      "title": "Un accompagnement accessible à tous",
-      "body": "A-Step propose plusieurs formules adaptées aux étudiants, diplômés et employés.",
+      "title": "Pourquoi réserver une consultation avec nous ?",
+      "subtitle": "Un seul appel. Un plan clair. Une vraie aide jusqu’à votre départ.",
+      "more": "Ce que vous obtenez",
+      "cta": "Réserver une consultation",
+      "pause": "Pause",
+      "play": "Lecture",
+      "hint": "Touchez une carte pour en savoir plus",
+      "regionLabel": "Raisons de réserver une consultation",
       "items": {
-        "support": { "title": "Suivi continu", "body": "Des réponses claires avant, pendant et après votre candidature." },
-        "expert": { "title": "Conseils d’experts", "body": "Des conseils pratiques adaptés à votre destination et votre profil." },
-        "affordable": { "title": "Offres abordables", "body": "Des formules utiles pensées pour le budget des étudiants." },
-        "personal": { "title": "Espace individuel", "body": "Un espace privé pour parler de vos objectifs et préoccupations." },
-        "tailored": { "title": "Conseils personnalisés", "body": "Des recommandations fondées sur votre situation réelle." },
-        "roadmap": { "title": "Feuille de route", "body": "Une suite claire de tâches, documents et échéances." }
+        "plan": {
+          "title": "Un plan clair",
+          "body": "Chaque étape, chaque document et chaque délai, dans l’ordre.",
+          "bonus": "Vous repartez avec votre propre liste d’étapes."
+        },
+        "you": {
+          "title": "Pensé pour vous",
+          "body": "Nous étudions votre profil, pas un modèle.",
+          "bonus": "Vos notes, votre budget et vos objectifs guident le plan."
+        },
+        "honest": {
+          "title": "Honnêtes dès le premier jour",
+          "body": "Des prix clairs. Aucune fausse promesse de visa.",
+          "bonus": "Vous voyez le prix avant de réserver. Nous ne vendons jamais de garantie de visa."
+        },
+        "help": {
+          "title": "Avec vous jusqu’au départ",
+          "body": "Posez vos questions avant, pendant et après votre candidature.",
+          "bonus": "Des réponses sur WhatsApp, en arabe ou en anglais."
+        }
       }
     },
     "guides": {

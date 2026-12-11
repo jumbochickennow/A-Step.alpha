@@ -111,16 +111,35 @@
       }
     },
     "services": {
-      "eyebrow": "What we do",
       "title": "Why book a consultation with us?",
-      "body": "A-Step offers multiple packages and offers at different price ranges for students, graduates and employees with different advantages.",
+      "subtitle": "One call. A clear plan. Real help until you leave.",
+      "more": "What you get",
+      "cta": "Book a consultation",
+      "pause": "Pause",
+      "play": "Play",
+      "hint": "Tap a card to read more",
+      "regionLabel": "Reasons to book a consultation",
       "items": {
-        "support": { "title": "Ongoing Support", "body": "Clear answers before, during and after your application." },
-        "expert": { "title": "Expert Guidance", "body": "Practical advice shaped around your destination and profile." },
-        "affordable": { "title": "Affordable Offers", "body": "Useful support options designed for student budgets." },
-        "personal": { "title": "Individual Space", "body": "A private place to discuss your goals and concerns." },
-        "tailored": { "title": "Personalized Guidance", "body": "Recommendations based on your actual situation." },
-        "roadmap": { "title": "Destination Roadmap", "body": "A clear sequence of tasks, documents and deadlines." }
+        "plan": {
+          "title": "A clear plan",
+          "body": "Every step, document and deadline, in order.",
+          "bonus": "You leave with your own step-by-step checklist."
+        },
+        "you": {
+          "title": "Made for you",
+          "body": "We study your profile, not a template.",
+          "bonus": "Your grades, budget and goals shape the plan."
+        },
+        "honest": {
+          "title": "Honest from day one",
+          "body": "Clear prices. No fake visa promises.",
+          "bonus": "You see the price before you book. We never sell visa guarantees."
+        },
+        "help": {
+          "title": "Help until you leave",
+          "body": "Ask us before, during and after you apply.",
+          "bonus": "Answers on WhatsApp, in Arabic or English."
+        }
       }
     },
     "guides": {
