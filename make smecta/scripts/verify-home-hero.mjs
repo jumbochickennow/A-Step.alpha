@@ -156,12 +156,16 @@ try {
       assert.match(await page.locator('.home-hero__title').evaluate(el => getComputedStyle(el).fontFamily), /Arabic|Cairo/, `${at}: Cairo font`);
       assert.equal(await page.locator('.folder__emblem svg').first().evaluate(el => getComputedStyle(el).transform), 'matrix(-1, 0, 0, 1, 0, 0)', `${at}: emblem mirrored`);
       assert.equal(await page.locator('.folder__label').first().evaluate(el => getComputedStyle(el).transform), 'none', `${at}: text not mirrored`);
-      assert.equal(await page.locator('.folder__index').first().getAttribute('dir'), 'ltr');
+      // Label sits bottom-right (right-aligned), emblem top-left.
+      const [label, emblem, front] = await page.locator('.hero-loop__group:not([aria-hidden]) a.folder').first().evaluate(f => ['.folder__label', '.folder__emblem', '.folder__front'].map(s => f.querySelector(s).getBoundingClientRect().toJSON()));
+      assert.ok(front.right - label.right < front.width / 4 && label.left - front.left > front.width / 3, `${at}: label on the right`);
+      assert.ok(emblem.left - front.left < front.width / 4, `${at}: emblem on the left`);
     }
+    assert.equal(await page.locator('.home-hero .folder__index').count(), 0, `${at}: no folder index`);
     if (shot) await page.screenshot({ path: `${out}/home-${lang}-${width}.png` });
     await context.close();
   }
-  results.push('AR/FR/EN at 1440/1024/768/390/320: no horizontal scroll, no clipped CTAs or headline, loop reversed in RTL, faded line on its own line, trust row inside 1080px, Cairo 700, mirrored emblems, unmirrored text, № in LTR bdi: passed');
+  results.push('AR/FR/EN at 1440/1024/768/390/320: no horizontal scroll, no clipped CTAs or headline, loop reversed in RTL, faded line on its own line, trust row inside 1080px, Cairo 700, mirrored emblems, unmirrored text, label right / emblem left in RTL, no folder index: passed');
   // Reduced motion: static row, no intro, copies hidden.
   {
     const { context, page } = await open({ reducedMotion: 'reduce' });

@@ -14,7 +14,7 @@ import type { FeatureFolderData } from './feature-folders';
 export function FeatureFolder({ folder, copy = false }: { folder: FeatureFolderData; copy?: boolean }) {
   const { t } = useTranslation();
   const { locale } = useLocale();
-  const { type, route, index, Emblem } = folder;
+  const { type, route, Emblem } = folder;
   const title = t(`home.hero.folders.${type}.title`);
   const meta = t(`home.hero.folders.${type}.meta`);
   return (
@@ -44,7 +44,6 @@ export function FeatureFolder({ folder, copy = false }: { folder: FeatureFolderD
           <use className="folder__sheen" href="#hero-folder-front" />
           <use className="folder__grain" href="#hero-folder-front" />
         </svg>
-        <bdi dir="ltr" className="folder__index">№ {index}</bdi>
         <span className="folder__emblem"><Emblem /></span>
         <span className="folder__label"><b>{title}</b><small>{meta}</small></span>
       </span>
