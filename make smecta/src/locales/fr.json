@@ -6,6 +6,7 @@
   "nav": {
     "home": "Accueil",
     "guides": "Guides gratuits",
+    "guidesShort": "Guides",
     "opportunities": "Opportunités",
     "contact": "Contact",
     "resources": "Ressources",
@@ -40,39 +41,41 @@
     "metaTitle": "A-Step | Études et immigration pour les étudiants algériens",
     "metaDescription": "Guides gratuits, opportunités actuelles et accompagnement personnel pour les étudiants algériens qui préparent un projet à l'étranger.",
     "hero": {
-      "title": "Votre parcours d’immigration pris en charge correctement",
+      "eyebrow": "Sources officielles uniquement · Aucune fausse garantie de visa",
+      "titleLine1": "Tout pour votre",
+      "titleLine2": "premier pas à l’étranger,",
+      "titleLine3": "au même endroit",
+      "subline": "A-Step est une plateforme indépendante d’accompagnement à l’immigration qui aide les étudiants à partir étudier à l’étranger grâce à des consultations, des ressources et des guides gratuits.",
       "freeGuides": "Guides gratuits",
-      "consultationServices": "Services de consultation",
       "trust": {
         "certified": "Informations certifiées",
-        "tracking": "Suivi d’immigration",
-        "algerian": "100 % algérien",
+        "tracking": "Suivi du dossier",
+        "destinations": "6 destinations",
         "flexible": "Rendez-vous flexibles"
       },
-      "eyebrow": "Un accompagnement adapté à votre parcours",
-      "titleStart": "Votre parcours d’immigration",
-      "titleAccent": "enfin simplifié.",
-      "body": "Des ressources claires, des opportunités actuelles et un accompagnement individuel pour étudier et construire votre avenir à l’étranger.",
       "primary": "Réserver une consultation",
       "secondary": "Parcourir les guides gratuits",
-      "visualAlt": "Voyageuse tenant un téléphone qui présente les services A-Step"
-    },
-    "intro": {
-      "eyebrow": "Commencez avec clarté",
-      "title": "Des voies sûres. Une autre vie. De nouveaux choix.",
-      "body": "A-Step transforme des informations complexes sur les candidatures et l’immigration en étapes pratiques et faciles à suivre.",
-      "guides": "Guides et ressources gratuits",
-      "sessions": "Sessions et webinaires",
-      "consulting": "Consultation et préparation",
-      "items": {
-        "documents": "Listes de documents",
-        "database": "Base de données complète",
-        "college": "Choix d’établissement",
-        "route": "Comprendre votre parcours",
-        "consultation": "Services de consultation",
-        "interview": "Préparation à l’entretien visa"
-      },
-      "cta": "Explorer les guides gratuits"
+      "folders": {
+        "regionLabel": "Services A-Step",
+        "open": "Ouvrir",
+        "aria": "{{title}} — {{meta}}",
+        "guides": {
+          "title": "Guides",
+          "meta": "6 pays · EN/FR/AR"
+        },
+        "resources": {
+          "title": "Ressources",
+          "meta": "Modèles et webinaires"
+        },
+        "consultation": {
+          "title": "Consultation",
+          "meta": "Individuelle · dès 8 000 DA"
+        },
+        "opportunities": {
+          "title": "Opportunités",
+          "meta": "Calendrier des échéances"
+        }
+      }
     },
     "story": {
       "eyebrow": "Pourquoi A-Step existe",

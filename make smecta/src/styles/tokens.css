@@ -21,6 +21,8 @@
   --footer-bg: #111722;
   --footer-card: #1565c0;
   --footer-card-on-blue: #1a2b4a;
+  /* Brand navy: navbar links on the glass surface, language switch pill. */
+  --navy-800: #1a2b4a;
   /* Motion tokens: every CSS transition/animation maps to one of these. */
   --motion-fast: 150ms;
   --motion-base: 200ms;

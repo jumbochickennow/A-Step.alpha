@@ -2,7 +2,7 @@ import { Loader2 } from 'lucide-react';
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { cn } from '../../lib/utils';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'whatsapp' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'whatsapp' | 'danger' | 'coral' | 'light';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 /**
@@ -17,6 +17,9 @@ const VARIANTS: Record<ButtonVariant, string> = {
   ghost: 'bg-transparent text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-200 dark:hover:bg-slate-800',
   whatsapp: 'bg-blue-600 text-white font-medium shadow-md hover:-translate-y-0.5 hover:bg-blue-700 focus-visible:ring-blue-500',
   danger: 'bg-red-600 text-white hover:bg-red-700',
+  // Pill CTAs on photographic/dark heroes: white focus ring so it reads on any backdrop.
+  coral: 'rounded-full bg-brand-coral-btn text-white hover:-translate-y-0.5 hover:bg-[#b53330] focus-visible:ring-white',
+  light: 'rounded-full bg-white text-brand-blue-text-light hover:-translate-y-0.5 hover:bg-[#eef5fd] focus-visible:ring-white',
 };
 
 const SIZES: Record<ButtonSize, string> = {
