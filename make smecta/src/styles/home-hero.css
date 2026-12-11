@@ -8,10 +8,16 @@
 
 .home-hero__eyebrow { display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border:1px solid rgb(255 255 255 / .7); border-radius:var(--r-full); background:rgb(255 255 255 / .06); font-size:12px; font-weight:500; line-height:1.35; }
 .home-hero__title { margin-top:16px; font-size:clamp(2.25rem, 10.5vw, 2.75rem); font-weight:600; line-height:1.04; letter-spacing:-.04em; }
-[dir='rtl'] .home-hero__title { letter-spacing:0; line-height:1.25; }
-.hero-line--fade { color:rgb(255 255 255 / .6); }
+[dir='rtl'] .home-hero__title { letter-spacing:0; line-height:1.25; font-weight:700; }
+/* globals.css gives every RTL span line-height 1.6; the lines follow the title instead. */
+[dir='rtl'] .hero-line { line-height:inherit; }
+.hero-line--fade { display:block; color:rgb(255 255 255 / .6); }
 @supports ((-webkit-background-clip:text) or (background-clip:text)) {
   .hero-line--fade { color:transparent; background:linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / .55) 55%, rgb(255 255 255 / .25) 100%); -webkit-background-clip:text; background-clip:text; }
+  /* Gradient text paints only inside its box, and Cairo's dots (ي) hang below the tight line box:
+     pad the box down (flow-root keeps the negative margin from adding height) and fade less, so the dots stay legible. */
+  [dir='rtl'] .home-hero__title { display:flow-root; }
+  [dir='rtl'] .hero-line--fade { padding-block-end:.35em; margin-block-end:-.35em; background-image:linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / .62) 45%, rgb(255 255 255 / .45) 100%); }
 }
 .home-hero__subline { max-width:334px; margin-inline:auto; color:rgb(255 255 255 / .9); font-size:15px; line-height:1.55; }
 .home-hero__ctas { display:flex; flex-direction:column; gap:12px; margin-top:28px; }
@@ -62,7 +68,7 @@
 .folder__tab-logo { position:absolute; inset-block-start:calc(5px * var(--s)); inset-inline-end:calc(22px * var(--s)); width:calc(44px * var(--s)); height:auto; opacity:.9; }
 .folder__sheet {
   position:absolute; inset-inline:calc(26px * var(--s)); inset-block-start:calc(48px * var(--s)); height:calc(120px * var(--s));
-  display:flex; justify-content:flex-end; padding:calc(10px * var(--s)) calc(14px * var(--s));
+  display:flex; align-items:flex-start; justify-content:flex-end; padding:calc(10px * var(--s)) calc(14px * var(--s));
   border-radius:10px; background:#fbfbf8; box-shadow:0 -1px 0 rgb(0 0 0 / .05), 0 6px 14px rgb(0 0 0 / .18);
   color:#0d1527; font-size:12px; font-weight:600; line-height:1;
   transform:translateY(calc(24px * var(--s))); transition:transform 320ms var(--ease-out-expo);
@@ -123,7 +129,7 @@
   .home-hero__eyebrow { font-size:14px; }
   .home-hero__title { font-size:clamp(2.75rem, 6.7vw, 6rem); line-height:1; }
   /* Cairo runs taller than Latin: a smaller size keeps three lines and room for diacritics. */
-  [dir='rtl'] .home-hero__title { font-size:clamp(2.5rem, 5.4vw, 4.75rem); line-height:1.15; }
+  [dir='rtl'] .home-hero__title { font-size:clamp(2.5rem, 5.4vw, 4.75rem); line-height:1.08; }
   .hero-line { display:block; }
   .home-hero--intro .home-hero__title { animation:none; }
   .home-hero--intro .hero-line { animation:hero-rise 650ms var(--ease-out-expo) backwards; --rise:18px; }

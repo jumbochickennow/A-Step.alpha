@@ -25,6 +25,11 @@ async function open({ lang = 'en', width = 1440, height = 1080, reducedMotion = 
   return { context, page };
 }
 const noOverflow = async (page, at) => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${at}: horizontal overflow`);
+// Screenshots wait 2.5s, then for every finite hero (intro) animation to finish, so nothing is caught mid-fade.
+const settle = async page => {
+  await page.waitForTimeout(2500);
+  await page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.effect?.getTiming().iterations !== Infinity && a.effect.target?.closest?.('.home-hero')).map(a => a.finished.catch(() => {}))));
+};
 const realFolders = page => page.locator('.home-hero a.folder').evaluateAll(links => links.filter(a => !a.closest('[inert]') && a.tabIndex >= 0).map(a => a.getAttribute('href')));
 
 try {
@@ -32,7 +37,7 @@ try {
   {
     const { context, page } = await open();
     assert.equal(await page.locator('.home-hero').evaluate(el => el.classList.contains('home-hero--intro')), true, 'intro on first load');
-    await page.waitForTimeout(2000);
+    await settle(page);
     assert.deepEqual(await realFolders(page), ['/guides', '/resources', '/consultation', '/opportunities'], 'exactly 4 focusable folders');
     assert.equal(await page.locator('.hero-loop__track').evaluate(el => getComputedStyle(el).animationName), 'hero-loop');
     assert.equal(await page.locator('.home-hero__sky img').getAttribute('fetchpriority'), 'high');
@@ -60,6 +65,7 @@ try {
     assert.equal(await page.locator('.hero-loop__track').evaluate(el => getComputedStyle(el).animationPlayState), 'paused', 'hover pauses the loop');
     assert.notEqual(await guides.locator('.folder__front').evaluate(el => getComputedStyle(el).transform), 'none', 'pocket tilts open');
     assert.equal(await guides.locator('.folder__sheet span').evaluate(el => getComputedStyle(el).opacity), '1', '"Open" label shows');
+    assert.match(await guides.locator('.folder__sheet').evaluate(el => getComputedStyle(el).alignItems), /^(flex-start|flow-start|start)$/, '"Open" sits at the top of the sheet');
     await page.screenshot({ path: `${out}/home-en-1440-hover-guides.png` });
 
     // Same tab: away and back → no intro.
@@ -69,12 +75,13 @@ try {
     await page.goBack();
     await page.locator('.home-hero').waitFor();
     assert.equal(await page.locator('.home-hero').evaluate(el => el.classList.contains('home-hero--intro')), false, 'no intro when returning in the same tab');
+    await page.mouse.move(720, 1000); // off the navbar, so no hover underline in the shot
     await page.evaluate(() => scrollTo(0, 400));
     await page.waitForFunction(() => document.querySelector('.astep-navbar').dataset.surface === 'solid');
     await page.waitForTimeout(250);
     await page.screenshot({ path: `${out}/home-scrolled-1440-navbar.png`, clip: { x: 0, y: 0, width: 1440, height: 160 } });
     await context.close();
-    results.push('EN 1440: intro on first visit, 4 focusable folders, Tab folders → CTAs, focus/hover pause, hover opens folder, no intro on return, scroll → solid navbar, sky image eager + fetchpriority high: passed');
+    results.push('EN 1440: intro on first visit, 4 focusable folders, Tab folders → CTAs, focus/hover pause, hover opens folder with "Open" at the top of the sheet, no intro on return, scroll → solid navbar, sky image eager + fetchpriority high: passed');
   }
   // Enter on a focused folder navigates to the localized route.
   {
@@ -88,13 +95,16 @@ try {
   // Locales and widths.
   for (const [lang, width, height, shot] of [['ar', 1440, 1080, true], ['fr', 1440, 1080, true], ['en', 390, 844, true], ['ar', 390, 844, true], ['en', 320, 700, true], ['fr', 390, 844, false], ['en', 1024, 900, false], ['ar', 768, 900, false], ['fr', 320, 700, false]]) {
     const { context, page } = await open({ lang, width, height });
-    await page.waitForTimeout(2000);
+    await settle(page);
     const at = `${lang}@${width}`;
     await noOverflow(page, at);
     assert.equal(await page.locator('.hero-loop__track').evaluate(el => getComputedStyle(el).animationName), lang === 'ar' ? 'hero-loop-rtl' : 'hero-loop', `${at}: loop direction`);
     const clipped = await page.locator('.home-hero__ctas a, .home-hero__eyebrow, .home-hero__title').evaluateAll(els => els.filter(el => { const r = el.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth || el.scrollWidth > el.clientWidth + 1; }).map(el => el.textContent));
     assert.deepEqual(clipped, [], `${at}: clipped hero text or CTAs`);
+    assert.ok(await page.locator('.hero-line--fade').evaluate(el => { const r = el.getClientRects(); const prev = el.previousElementSibling.getClientRects(); return r[0].top - prev[prev.length - 1].top > parseFloat(getComputedStyle(el).fontSize) / 2; }), `${at}: faded line starts its own line`);
+    if (height === 1080) assert.ok(await page.locator('.kinetic-trust-item').last().evaluate(el => el.getBoundingClientRect().bottom) <= 1080, `${at}: trust row inside 1080px`);
     if (lang === 'ar') {
+      assert.equal(await page.locator('.home-hero__title').evaluate(el => getComputedStyle(el).fontWeight), '700', `${at}: Arabic headline weight`);
       assert.match(await page.locator('.home-hero__title').evaluate(el => getComputedStyle(el).fontFamily), /Arabic|Cairo/, `${at}: Cairo font`);
       assert.equal(await page.locator('.folder__emblem svg').first().evaluate(el => getComputedStyle(el).transform), 'matrix(-1, 0, 0, 1, 0, 0)', `${at}: emblem mirrored`);
       assert.equal(await page.locator('.folder__label').first().evaluate(el => getComputedStyle(el).transform), 'none', `${at}: text not mirrored`);
@@ -103,7 +113,7 @@ try {
     if (shot) await page.screenshot({ path: `${out}/home-${lang}-${width}.png` });
     await context.close();
   }
-  results.push('AR/FR/EN at 1440/1024/768/390/320: no horizontal scroll, no clipped CTAs or headline, loop reversed in RTL, Cairo font, mirrored emblems, unmirrored text, № in LTR bdi: passed');
+  results.push('AR/FR/EN at 1440/1024/768/390/320: no horizontal scroll, no clipped CTAs or headline, loop reversed in RTL, faded line on its own line, trust row inside 1080px, Cairo 700, mirrored emblems, unmirrored text, № in LTR bdi: passed');
   // Reduced motion: static row, no intro, copies hidden.
   {
     const { context, page } = await open({ reducedMotion: 'reduce' });
