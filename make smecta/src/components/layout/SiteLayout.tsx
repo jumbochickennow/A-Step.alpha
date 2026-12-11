@@ -2,6 +2,7 @@ import { Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useLocale } from '../../hooks/useLocale';
+import { isLightRoute } from '../../lib/routes';
 import { PageLoadingFallback } from '../common/States';
 import { Footer } from './Footer';
 import { FloatingWhatsApp } from './FloatingWhatsApp';
@@ -19,7 +20,7 @@ export function SiteLayout() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const hideFloatingContact = /\/(consultation|resources)\/?$/.test(pathname);
-  const lightRoute = /\/(contact|consultation|resources)\/?$/.test(pathname);
+  const lightRoute = isLightRoute(pathname);
   const loadingShape = /\/contact\/?$/.test(pathname) ? 'form' : /\/(guides|opportunities|resources)\/?$/.test(pathname) ? 'cards' : 'content';
   useLocale();
   return (

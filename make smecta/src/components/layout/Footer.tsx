@@ -20,7 +20,7 @@ export function Footer() {
 
         <div className="grid gap-10 py-12 md:grid-cols-[1.5fr_0.55fr_0.45fr] md:py-14">
           <div>
-            <Brand light />
+            <Brand tone="light" />
             <p className="mt-5 max-w-[52ch] text-xs leading-relaxed text-white/90">{t('footer.body')}</p>
             <div className="mt-5 flex items-center gap-4 text-white" aria-label="Social media">
               <a

@@ -1,16 +1,50 @@
-.astep-navbar { background:transparent; transition:background-color var(--motion-fast) var(--ease-standard); }
-.astep-navbar[data-scrolled='true'] { background:rgb(255 255 255 / 0.97); box-shadow:0 2px 16px rgb(11 18 32 / 0.12); }
-.navbar-inner { width:min(1280px,calc(100% - 40px)); min-height:80px; margin-inline:auto; }
-.astep-navbar nav[aria-label='Primary'] { gap:20px; }
+/* Fixed 80px header band; the visible navbar is a centred pill inside it. data-surface: glass (Home sky) | dark | solid. */
+.astep-navbar { pointer-events:none; }
+.navbar-pill {
+  --nav-link:#fff; --nav-ring:var(--ring-dark);
+  position:absolute; inset-block-start:14px; inset-inline:16px; height:52px; padding-inline:14px 4px;
+  border:1px solid transparent; border-radius:var(--r-full); pointer-events:auto;
+  transition:background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard);
+}
+@media (min-width:1024px) {
+  .navbar-pill { inset-block-start:22px; inset-inline:50% auto; height:56px; padding-inline:24px 6px; translate:-50% 0; }
+  [dir='rtl'] .navbar-pill { translate:50% 0; }
+}
+/* 22% white (spec said 14%): measured navy-on-glass contrast over the real sky was 4.02:1 at 14%, 4.52:1 at 22%. */
+.astep-navbar[data-surface='glass'] .navbar-pill {
+  --nav-link:var(--navy-800); --nav-ring:#fff;
+  background:rgb(255 255 255 / .22); border-color:rgb(255 255 255 / .55);
+  -webkit-backdrop-filter:blur(16px) saturate(140%); backdrop-filter:blur(16px) saturate(140%);
+}
+.astep-navbar[data-surface='dark'] .navbar-pill {
+  background:rgb(13 21 39 / .55); border-color:rgb(255 255 255 / .16);
+  -webkit-backdrop-filter:blur(16px) saturate(140%); backdrop-filter:blur(16px) saturate(140%);
+}
+.astep-navbar[data-surface='solid'] .navbar-pill {
+  --nav-link:var(--blue-text-light); --nav-ring:var(--blue);
+  background:rgb(255 255 255 / .97); border-color:rgb(14 123 229 / .12); box-shadow:0 2px 16px rgb(11 18 32 / .12);
+}
+/* No backdrop blur: glass would be unreadable, so it falls back to the dark pill. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .astep-navbar[data-surface='glass'] .navbar-pill { --nav-link:#fff; --nav-ring:var(--ring-dark); background:rgb(13 21 39 / .55); border-color:rgb(255 255 255 / .16); }
+  .astep-navbar[data-surface='dark'] .navbar-pill { background:rgb(13 21 39 / .85); }
+}
+.navbar-pill .navbar-link { color:var(--nav-link); }
+.navbar-pill .navbar-menu-trigger { box-shadow:inset 0 0 0 1px rgb(14 123 229 / .18); }
+
+/* Logo cross-fade: white on glass/dark, blue on solid. */
+.brand-logo { transition:opacity var(--motion-fast) var(--ease-standard); }
+.astep-navbar:not([data-surface='solid']) .brand-logo--blue,
+.astep-navbar[data-surface='solid'] .brand-logo--white { opacity:0; }
+
 .navbar-link { color:var(--blue); }
 .navbar-link,.navbar-menu-trigger,.navbar-languages button,.navbar-drawer > button {
   transition:transform var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard);
 }
 .navbar-link::after { transition:transform var(--motion-fast) var(--ease-standard); }
 .navbar-link:focus-visible,.navbar-menu-trigger:focus-visible,.navbar-languages button:focus-visible {
-  outline:2px solid var(--blue); outline-offset:4px;
+  outline:2px solid var(--nav-ring, var(--blue)); outline-offset:4px; transform:translateY(-2px);
 }
-.navbar-link:focus-visible,.navbar-menu-trigger:focus-visible,.navbar-languages button:focus-visible { transform:translateY(-2px); }
 .navbar-drawer[role='dialog'] { --drawer-entry:100%; background:#fff; border-color:#0e7be526; }
 [dir='rtl'] .navbar-drawer { --drawer-entry:-100%; }
 .navbar-drawer[role='dialog'] > button { color:var(--blue); }
@@ -24,11 +58,13 @@
 @media (hover:hover) {
   .navbar-link:hover,.navbar-menu-trigger:hover,.navbar-languages button:hover { transform:translateY(-2px); }
   .navbar-menu-trigger:hover,.navbar-drawer .navbar-link:hover { background:#0e7be50d; }
+  .navbar-pill .navbar-menu-trigger:hover { background:#f1f7ff; }
   .navbar-languages button:not([aria-pressed='true']):hover { background:#ffffff26; }
 }
 .navbar-link:active,.navbar-menu-trigger:active,.navbar-languages button:active { transform:scale(.97); }
 @media (prefers-reduced-motion:reduce) {
-  .astep-navbar { transition:none; }
+  .navbar-pill,.brand-logo { transition:none; }
   .navbar-drawer,.navbar-overlay { animation:none!important; }
-  .navbar-link,.navbar-link::after,.navbar-menu-trigger,.navbar-languages button,.navbar-drawer > button { transition:none; transform:none!important; }
+  .navbar-link::after { transition:none; }
+  .navbar-link,.navbar-menu-trigger,.navbar-languages button,.navbar-drawer > button { transition:none; transform:none!important; }
 }
