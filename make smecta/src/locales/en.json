@@ -264,6 +264,13 @@
     }
   },
   "contact": {
+    "direct": {
+      "title": "Reach us directly",
+      "subtitle": "Prefer messaging? Talk to a real person on WhatsApp or find us on social media.",
+      "whatsappCta": "Chat on WhatsApp",
+      "socialAria": "A-Step on {{platform}}",
+      "email": "Send an email"
+    },
     "metaTitle": "Contact A-Step",
     "metaDescription": "Ask A-Step a question or start a consultation on WhatsApp.",
     "eyebrow": "We are ready to listen",

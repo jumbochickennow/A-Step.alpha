@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { localeFromPath } from '../../hooks/useLocale';
+import { SOCIAL_LINKS, WHATSAPP_NUMBER } from '../../lib/constants';
 
 interface FaqEntry {
   question: string;
@@ -52,10 +53,10 @@ export function Seo({ title, description, noindex, jsonLd, faqs }: SeoProps) {
     url: base,
     logo: `${base}/icon-512.png`,
     description: 'International Education & Career Consulting for Algerian and North African Students',
-    sameAs: ['https://www.instagram.com/astep.immigrarion'],
+    sameAs: SOCIAL_LINKS.map((link) => link.href),
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+213783145805',
+      telephone: WHATSAPP_NUMBER,
       contactType: 'customer support',
       availableLanguage: ['Arabic', 'French', 'English'],
     },

@@ -6,6 +6,7 @@ import { Seo } from '../components/common/Seo';
 import { ConsultationBand, ServicesSection, StorySection } from '../components/home/HomeSections';
 import { HomeHero } from '../components/home/HomeHero';
 import { localizedPath, useLocale } from '../hooks/useLocale';
+import { SOCIAL_LINKS, WHATSAPP_NUMBER } from '../lib/constants';
 
 export function Home() {
   const { t } = useTranslation();
@@ -20,6 +21,8 @@ export function Home() {
     '@type': 'Organization',
     name: 'A-Step Immigration Space',
     url: import.meta.env.VITE_SITE_URL || 'https://astepimmigration.space',
+    telephone: WHATSAPP_NUMBER,
+    sameAs: SOCIAL_LINKS.map((link) => link.href),
   };
 
   return (
