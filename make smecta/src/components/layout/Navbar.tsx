@@ -21,9 +21,9 @@ const NAV = {
   consultation: ['nav.prices', '/consultation'],
 } as const satisfies Record<string, NavItem>;
 
-// The drawer lists every page; the desktop pill drops Contact (still in the drawer and footer) and uses the short Guides label.
+// The drawer lists every page; the desktop pill uses the short Guides label and ends with Contact.
 const drawerLinks: readonly NavItem[] = [NAV.opportunities, NAV.guides, NAV.contact, NAV.resources, NAV.consultation];
-const desktopLinks: readonly NavItem[] = [['nav.guidesShort', NAV.guides[1]], NAV.opportunities, NAV.resources, NAV.consultation];
+const desktopLinks: readonly NavItem[] = [['nav.guidesShort', NAV.guides[1]], NAV.opportunities, NAV.resources, NAV.consultation, NAV.contact];
 
 /** glass = Home over the sky; dark = other dark pages; solid = light pages, and every page once scrolled. */
 type NavSurface = 'glass' | 'dark' | 'solid';
@@ -32,7 +32,7 @@ function DesktopLinks() {
   const { t } = useTranslation();
   const { locale } = useLocale();
   return (
-    <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+    <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-7">
       {desktopLinks.map(([key, path]) => (
         <NavLink
           key={path}
