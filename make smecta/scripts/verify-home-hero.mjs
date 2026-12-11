@@ -14,8 +14,8 @@ const errors = [];
 const results = [];
 const prefix = lang => (lang === 'en' ? '' : `/${lang}`);
 
-async function open({ lang = 'en', width = 1440, height = 1080, reducedMotion = 'no-preference', path = '/' } = {}) {
-  const context = await browser.newContext({ viewport: { width, height }, reducedMotion });
+async function open({ lang = 'en', width = 1440, height = 1080, reducedMotion = 'no-preference', path = '/', touch = false } = {}) {
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion, ...(touch ? { hasTouch: true, isMobile: true } : {}) });
   const page = await context.newPage();
   page.on('pageerror', e => errors.push(`${lang}${path}@${width}: ${e.message}`));
   page.on('console', m => { if (m.type() === 'error') errors.push(`${lang}${path}@${width}: ${m.text()}`); });
@@ -30,7 +30,26 @@ const settle = async page => {
   await page.waitForTimeout(2500);
   await page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.effect?.getTiming().iterations !== Infinity && a.effect.target?.closest?.('.home-hero')).map(a => a.finished.catch(() => {}))));
 };
-const realFolders = page => page.locator('.home-hero a.folder').evaluateAll(links => links.filter(a => !a.closest('[inert]') && a.tabIndex >= 0).map(a => a.getAttribute('href')));
+const realFolders = page => page.locator('.home-hero a.folder').evaluateAll(links => links.filter(a => !a.closest('[aria-hidden="true"]') && a.tabIndex >= 0).map(a => a.getAttribute('href')));
+// Moves the loop to where the first copy folder of `type` matching `scope` (default: the SECOND group) is fully on
+// screen and closest to the centre; returns its centre and href.
+// The track keeps moving, so tests drive the mouse by coordinates instead of locator.hover() (which waits for "stable").
+const copyTarget = (page, type = 'consultation', scope = '.hero-loop__group[aria-hidden="true"]') => page.locator('.hero-loop__track').evaluate((track, [type, scope]) => {
+  const [loop] = track.getAnimations();
+  const duration = loop.effect.getTiming().duration;
+  const link = track.querySelector(`${scope} a.folder[data-type="${type}"]`);
+  let best = null;
+  for (let f = 0; f < 1; f += 0.002) {
+    loop.currentTime = duration * f;
+    const r = link.getBoundingClientRect();
+    const miss = Math.abs(r.left + r.width / 2 - innerWidth / 2);
+    if (r.left >= 8 && r.right <= innerWidth - 8 && (!best || miss < best.miss)) best = { f, miss };
+  }
+  if (!best) return null;
+  loop.currentTime = duration * best.f;
+  const r = link.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2, href: link.getAttribute('href') };
+}, [type, scope]);
 
 try {
   // First visit: intro plays; desktop EN matches the approved layout.
@@ -56,17 +75,24 @@ try {
     assert.deepEqual(order, ['/guides', '/resources', '/consultation', '/opportunities', '/consultation', '/guides'], 'Tab: folders then CTAs');
     await page.keyboard.press('Escape');
 
-    // Hover the real Guides folder (loop at its start, so the real one is on screen).
+    // Copies: clickable (no inert) but hidden from assistive tech and out of the Tab order.
+    const copies = await page.locator('.hero-loop a.folder').evaluateAll(links => links.filter(a => a.closest('[aria-hidden="true"]')).map(a => ({ inert: Boolean(a.closest('[inert]')), tabIndex: a.tabIndex })));
+    assert.equal(copies.length, 12, '12 loop copies');
+    assert.ok(copies.every(c => !c.inert && c.tabIndex === -1), 'copies: no inert, tabIndex -1, inside aria-hidden');
+
+    // Hover a folder in the SECOND group: the loop pauses and that copy opens.
     await page.locator('.home-hero').evaluate(() => document.activeElement?.blur());
-    await page.locator('.hero-loop__track').evaluate(el => el.getAnimations().forEach(a => { a.currentTime = 0; }));
-    const guides = page.locator('.hero-loop__group:not([aria-hidden]) > li:first-child a.folder');
-    await guides.hover({ position: { x: 200, y: 140 } });
+    const target = await copyTarget(page);
+    assert.ok(target, 'a second-group copy is on screen');
+    await page.mouse.move(target.x, target.y);
     await page.waitForTimeout(450);
+    const copy = page.locator('.hero-loop__group[aria-hidden="true"] a.folder[data-type="consultation"]').first();
     assert.equal(await page.locator('.hero-loop__track').evaluate(el => getComputedStyle(el).animationPlayState), 'paused', 'hover pauses the loop');
-    assert.notEqual(await guides.locator('.folder__front').evaluate(el => getComputedStyle(el).transform), 'none', 'pocket tilts open');
-    assert.equal(await guides.locator('.folder__sheet span').evaluate(el => getComputedStyle(el).opacity), '1', '"Open" label shows');
-    assert.match(await guides.locator('.folder__sheet').evaluate(el => getComputedStyle(el).alignItems), /^(flex-start|flow-start|start)$/, '"Open" sits at the top of the sheet');
-    await page.screenshot({ path: `${out}/home-en-1440-hover-guides.png` });
+    assert.notEqual(await copy.locator('.folder__front').evaluate(el => getComputedStyle(el).transform), 'none', 'copy pocket tilts open');
+    assert.ok(await copy.locator('.folder__sheet').evaluate(el => new DOMMatrix(getComputedStyle(el).transform).m42 < 0), 'copy sheet slides up');
+    assert.equal(await copy.locator('.folder__sheet span').evaluate(el => getComputedStyle(el).opacity), '1', '"Open" label shows on the copy');
+    assert.match(await copy.locator('.folder__sheet').evaluate(el => getComputedStyle(el).alignItems), /^(flex-start|flow-start|start)$/, '"Open" sits at the top of the sheet');
+    await page.screenshot({ path: `${out}/home-en-1440-hover-copy.png` });
 
     // Same tab: away and back → no intro.
     // Consultation needs no API, so the check runs against a bare vite preview too.
@@ -81,7 +107,7 @@ try {
     await page.waitForTimeout(250);
     await page.screenshot({ path: `${out}/home-scrolled-1440-navbar.png`, clip: { x: 0, y: 0, width: 1440, height: 160 } });
     await context.close();
-    results.push('EN 1440: intro on first visit, 4 focusable folders, Tab folders → CTAs, focus/hover pause, hover opens folder with "Open" at the top of the sheet, no intro on return, scroll → solid navbar, sky image eager + fetchpriority high: passed');
+    results.push('EN 1440: intro on first visit, 4 focusable folders, Tab folders → CTAs, focus/hover pause, copies clickable but aria-hidden + tabIndex -1, hovering a second-group copy opens it with "Open" at the top of the sheet, no intro on return, scroll → solid navbar, sky image eager + fetchpriority high: passed');
   }
   // Enter on a focused folder navigates to the localized route.
   {
@@ -91,6 +117,28 @@ try {
     await page.waitForURL('**/fr/opportunities');
     await context.close();
     results.push('FR: Enter on the focused Opportunities folder opens /fr/opportunities: passed');
+  }
+  // Clicking (mouse) and tapping (touch) a second-group copy navigates to the localized route.
+  for (const lang of ['en', 'fr', 'ar']) {
+    const { context, page } = await open({ lang });
+    await settle(page);
+    const target = await copyTarget(page);
+    assert.equal(target?.href, `${prefix(lang)}/consultation`, `${lang}: copy href`);
+    await page.mouse.move(target.x, target.y);
+    await page.mouse.click(target.x, target.y);
+    await page.waitForURL(url => new URL(url).pathname === target.href);
+    await context.close();
+  }
+  {
+    // At 390px only the first two second-group folders ever fit fully on screen, so tap a first-group copy (li[data-copy]).
+    const { context, page } = await open({ lang: 'ar', width: 390, height: 844, touch: true });
+    await settle(page);
+    const target = await copyTarget(page, 'consultation', '.hero-loop__group:not([aria-hidden]) li[data-copy]');
+    assert.ok(target, 'ar@390: a consultation copy is on screen');
+    await page.touchscreen.tap(target.x, target.y);
+    await page.waitForURL(url => new URL(url).pathname === '/ar/consultation');
+    await context.close();
+    results.push('Copies: click opens the localized route (EN, /fr, /ar) and one tap navigates on touch (AR 390): passed');
   }
   // Locales and widths.
   for (const [lang, width, height, shot] of [['ar', 1440, 1080, true], ['fr', 1440, 1080, true], ['en', 390, 844, true], ['ar', 390, 844, true], ['en', 320, 700, true], ['fr', 390, 844, false], ['en', 1024, 900, false], ['ar', 768, 900, false], ['fr', 320, 700, false]]) {

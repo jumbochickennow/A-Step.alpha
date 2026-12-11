@@ -31,11 +31,12 @@ function FolderLoop() {
   const press = (event: PointerEvent) => { if (event.pointerType !== 'mouse') setTouching(true); };
   const release = () => setTouching(false);
   const group = (copy: boolean) => (
-    <ul className="hero-loop__group" {...(copy ? { 'aria-hidden': true, inert: '' } : {})}>
+    // Copies stay clickable for mouse and touch (no inert): only assistive tech and Tab skip them.
+    <ul className="hero-loop__group" aria-hidden={copy || undefined}>
       {GROUP.map((folder, i) => {
         const duplicate = copy || i >= FEATURE_FOLDERS.length;
         return (
-          <li key={`${folder.type}-${i}`} {...(duplicate && !copy ? { 'aria-hidden': true, inert: '' } : {})} data-copy={duplicate || undefined}>
+          <li key={`${folder.type}-${i}`} aria-hidden={(duplicate && !copy) || undefined} data-copy={duplicate || undefined}>
             <FeatureFolder folder={folder} copy={duplicate} />
           </li>
         );
