@@ -56,8 +56,10 @@ export interface SocialLink { id: SocialPlatform; href: string }
  * Only confirmed https URLs without tracking parameters; a platform with no URL is left out and renders nothing.
  */
 export const SOCIAL_LINKS: readonly SocialLink[] = [
-  { id: 'instagram', href: 'https://www.instagram.com/astep.immigrarion/' },
+  { id: 'instagram', href: 'https://www.instagram.com/astep.immigration/' },
   { id: 'tiktok', href: 'https://www.tiktok.com/@astep.immigration' },
+  // The trailing number is the Facebook page ID, not a tracking parameter.
+  { id: 'facebook', href: 'https://www.facebook.com/people/A-Step-Immigration-Space/61597173355830/' },
 ];
 export const SOCIAL_LABELS: Record<SocialPlatform, string> = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook' };
 
