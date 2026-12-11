@@ -28,7 +28,7 @@ const c = {
 /**
  * Every quoted static asset path found in a source text — root-relative
  * (/og/default.png) or absolute on this site's own origin
- * (https://www.astepimmigration.space/og/default.png, as used by the
+ * (https://astepimmigration.space/og/default.png, as used by the
  * static Open Graph / Twitter tags in index.html, which must be absolute
  * for social crawlers). The optional origin prefix is stripped before the
  * path is returned, so both forms resolve to the same public/ check.

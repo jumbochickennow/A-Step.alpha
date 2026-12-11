@@ -4,8 +4,8 @@ import { defineConfig } from 'vitest/config';
 const migrations = await readD1Migrations('./migrations');
 const workerTestSecrets = {
   TURNSTILE_SECRET_KEY: 'test-turnstile-secret',
-  TURNSTILE_ALLOWED_HOSTNAMES: 'www.astepimmigration.space',
-  ALLOWED_ORIGINS: 'https://www.astepimmigration.space',
+  TURNSTILE_ALLOWED_HOSTNAMES: 'astepimmigration.space',
+  ALLOWED_ORIGINS: 'https://astepimmigration.space',
   PII_ENCRYPTION_KEY_V1: 'AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE', // secret-scan: allow-test-fixture
   BLIND_INDEX_SECRET: '02'.repeat(32), // secret-scan: allow-test-fixture
   ADMIN_PASSWORD_HASH: 'hmac-sha256$v1$LJUpnr4NOIUKaMGItO0MLJa-tqx46PSnOya50iAgYLY', // secret-scan: allow-test-fixture

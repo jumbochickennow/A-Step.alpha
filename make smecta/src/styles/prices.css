@@ -48,6 +48,12 @@
 .price-features li { display:flex; align-items:flex-start; gap:8px; }
 .price-features svg { color:#3b9ef1; flex:none; margin-top:2px; }
 .price-tier--premium .price-features svg { color:var(--price-coral-accent); }
+/* VIP is coming soon: coral frame kept, content blurred, one centered pill on top. margin:auto centers it in LTR and RTL alike. */
+.price-tier-blur { filter:blur(6px); user-select:none; pointer-events:none; }
+.price-soon { position:absolute; inset:0; z-index:1; margin:auto; width:fit-content; height:fit-content; padding:8px 26px; border-radius:var(--r-full); background:#fff5f4; color:var(--coral-text); font-size:16px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+[dir='rtl'] .price-soon { letter-spacing:0; }
+.price-coverage-heading .price-coverage-soon { padding:2px 14px; border-radius:var(--r-full); background:#fff5f4; color:var(--coral-text); font-size:13px; font-weight:800; text-transform:uppercase; }
+.price-sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .price-tier .price-button { margin-top:auto; }
 .price-button { position:relative; isolation:isolate; min-height:46px; padding:11px 22px; display:inline-flex; align-items:center; justify-content:center; text-align:center; border-radius:var(--r-md); background:var(--price-blue); border:1px solid transparent; color:#fff; font-size:14px; font-weight:700; line-height:1.4; text-decoration:none; transition:transform var(--motion-base) var(--ease-standard),background-color var(--motion-base) var(--ease-standard); }
 /* Hover shadow is pre-painted on ::before; only its opacity animates. */

@@ -35,20 +35,20 @@ describe('HTML shell enhancement', () => {
 
   it('sets lang/dir from the URL and leaves / as en/ltr', async () => {
     const env = envWithAssets();
-    expect(await html(await enhanceHtml(shell(), new Request('https://www.astepimmigration.space/'), env))).toContain('<html lang="en" dir="ltr">');
-    expect(await html(await enhanceHtml(shell(), new Request('https://www.astepimmigration.space/ar/guides'), env))).toContain('<html lang="ar" dir="rtl">');
-    expect(await html(await enhanceHtml(shell(), new Request('https://www.astepimmigration.space/fr/contact'), env))).toContain('<html lang="fr" dir="ltr">');
+    expect(await html(await enhanceHtml(shell(), new Request('https://astepimmigration.space/'), env))).toContain('<html lang="en" dir="ltr">');
+    expect(await html(await enhanceHtml(shell(), new Request('https://astepimmigration.space/ar/guides'), env))).toContain('<html lang="ar" dir="rtl">');
+    expect(await html(await enhanceHtml(shell(), new Request('https://astepimmigration.space/fr/contact'), env))).toContain('<html lang="fr" dir="ltr">');
   });
 
   it('preloads only the route chunk, its CSS and non-entry imports, plus the consultation hero', async () => {
-    const out = await html(await enhanceHtml(shell(), new Request('https://www.astepimmigration.space/fr/consultation'), envWithAssets()));
+    const out = await html(await enhanceHtml(shell(), new Request('https://astepimmigration.space/fr/consultation'), envWithAssets()));
     expect(out).toContain('<link rel="modulepreload" href="/assets/Prices-abc.js">');
     expect(out).toContain('<link rel="preload" as="style" href="/assets/Prices-abc.css">');
     expect(out).toContain('<link rel="modulepreload" href="/assets/vendor-ui-abc.js">');
     expect(out).not.toContain('vendor-react-abc.js');
     expect(out).not.toContain('index-abc.js');
     expect(out).toContain('consultation-hero-400.jpg 400w');
-    const home = await html(await enhanceHtml(shell(), new Request('https://www.astepimmigration.space/'), envWithAssets()));
+    const home = await html(await enhanceHtml(shell(), new Request('https://astepimmigration.space/'), envWithAssets()));
     expect(home).not.toContain('modulepreload');
     expect(home).not.toContain('consultation-hero');
   });

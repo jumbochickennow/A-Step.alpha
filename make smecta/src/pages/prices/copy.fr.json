@@ -21,7 +21,9 @@
   "offeredCountries": ["Italie", "Chine", "Pologne", "France"],
   "countries": "Pays proposés",
   "upfront": "100 % à l’avance",
-  "installments": "3 versements",
+  "installments": "2 versements",
+  "soon": "Bientôt",
+  "vipSoonLabel": "VIP : bientôt disponible",
   "inquire": "Écrire sur WhatsApp",
   "request": "Demander un créneau sur WhatsApp",
   "bookingNote": "Tarifs en dinars algériens. Le choix d’une formule ouvre WhatsApp avec un message préparé. Nous vous répondons avec les créneaux disponibles ; aucun paiement sur cette page.",
@@ -49,15 +51,17 @@
       ]
     },
     {
-      "name": "Premium",
+      "name": "VIP",
       "audience": "Pour qui : les candidats et parents souhaitant déléguer l’accompagnement de bout en bout.",
       "features": [
         "4 points de suivi aux étapes clés",
         "2 simulations d’entretien",
-        "Rédaction complète, suivi des traductions et mise en forme",
-        "Dépôt entièrement géré (Études en France / portails universitaires)",
-        "Préparation du dossier de visa, rendez-vous TLScontact/VFS, logement CROUS et ouverture de compte",
-        "Aide à la réservation du vol, guide de préouverture d’un compte français et demande CAF"
+        "Rédaction complète et mise en forme des documents",
+        "Traduction assermentée de tous les documents requis incluse",
+        "Admissions universitaires prises en charge : candidatures préparées et déposées sur les portails officiels",
+        "Préparation complète du dossier de visa et prise de rendez-vous",
+        "Accompagnement pour le logement et l’ouverture d’un compte bancaire",
+        "Aide à la réservation du vol et liste de contrôle pour l’arrivée"
       ]
     }
   ],
@@ -162,22 +166,22 @@
       "La séance Standard explique comment rédiger votre lettre. Vous en assurez la rédaction.",
       "Vous déposez vous-même, à l’aide de la liste de contrôle de votre séance.",
       "Expliqué dans votre guide rapide personnalisé ; le dossier n’est pas préparé pour vous.",
-      "Disponible avec Premium.",
-      "Disponible avec Premium."
+      "Disponible avec VIP.",
+      "Disponible avec VIP."
     ],
     [
       "Lettres adaptées aux cinq universités que vous avez choisies.",
       "Assistance étape par étape sur les portails officiels.",
       "Une feuille de route pour le visa et les justificatifs financiers.",
-      "Disponible avec Premium.",
-      "Disponible avec Premium."
+      "Disponible avec VIP.",
+      "Disponible avec VIP."
     ],
     [
-      "Rédaction complète, suivi des traductions et mise en forme.",
-      "Dépôt géré sur Études en France ou les portails universitaires.",
-      "Préparation du visa, rendez-vous, logement et ouverture de compte.",
+      "Rédaction complète et mise en forme, traduction assermentée des documents requis incluse.",
+      "Admissions universitaires prises en charge sur les portails officiels.",
+      "Dossier de visa complet et prise de rendez-vous, avec accompagnement pour le logement et le compte bancaire.",
       "Deux simulations d’entretien incluses.",
-      "Aide pour le vol, guide de préouverture d’un compte français et demande CAF."
+      "Aide à la réservation du vol et liste de contrôle pour l’arrivée."
     ]
   ],
   "notCovered": "NON INCLUS",

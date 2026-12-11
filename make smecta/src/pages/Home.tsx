@@ -28,7 +28,7 @@ export function Home() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'A-Step Immigration Space',
-    url: import.meta.env.VITE_SITE_URL || 'https://www.astepimmigration.space',
+    url: import.meta.env.VITE_SITE_URL || 'https://astepimmigration.space',
   };
 
   return (

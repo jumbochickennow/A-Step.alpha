@@ -34,25 +34,30 @@ export function applySecurityHeaders(response: Response): Response {
 }
 
 // The zone serves two Worker routes (wrangler.json): www.astepimmigration.space/*
-// and the bare apex astepimmigration.space/* — previously the apex had no
-// matching route at all and returned a Cloudflare 522. www is the single
-// canonical host; the apex always redirects here.
-const CANONICAL_HOST = 'www.astepimmigration.space';
-const APEX_HOST = 'astepimmigration.space';
+// and the bare apex astepimmigration.space/*. The bare apex is the single
+// canonical host; www always redirects here.
+//
+// Why the apex and not www (Dec 2026): Algerian ISP DNS hands `www` shared
+// Cloudflare anycast IPs (188.114.96.7 / 188.114.97.7) that are blocked
+// inside Algeria, so every visitor sent to www timed out. The apex resolves
+// to different shared IPs that are reachable there. Keep both routes so old
+// www links and bookmarks still land via this redirect.
+const CANONICAL_HOST = 'astepimmigration.space';
+const WWW_HOST = 'www.astepimmigration.space';
 
 /**
- * Redirects to HTTPS and/or the canonical www host in one 308, preserving the
- * full path and query string. Returns null when the request already targets
- * https://www.astepimmigration.space (or is local dev — never redirected).
+ * Redirects to HTTPS and/or the canonical apex host in one 308, preserving
+ * the full path and query string. Returns null when the request already
+ * targets https://astepimmigration.space (or is local dev — never redirected).
  */
 export function httpsRedirect(request: Request): Response | null {
   const url = new URL(request.url);
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
   if (local) return null;
-  const isApex = url.hostname === APEX_HOST;
-  if (url.protocol !== 'http:' && !isApex) return null;
+  const isWww = url.hostname === WWW_HOST;
+  if (url.protocol !== 'http:' && !isWww) return null;
   url.protocol = 'https:';
-  if (isApex) url.hostname = CANONICAL_HOST;
+  if (isWww) url.hostname = CANONICAL_HOST;
   return Response.redirect(url.toString(), 308);
 }
 

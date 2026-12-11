@@ -106,7 +106,7 @@ Create the D1 database and R2 bucket, replace `YOUR_D1_DATABASE_ID` in `wrangler
 
 Before launch:
 
-- verify canonical URLs use `https://www.astepimmigration.space`;
+- verify canonical URLs use `https://astepimmigration.space`;
 - configure Worker secrets and non-secret policy variables;
 - configure all secrets listed in `wrangler.json` and enable Email Sending for the verified sender domain;
 - verify `contact@astepimmigration.space` as the Email Sending destination and keep its Email Routing rule enabled;

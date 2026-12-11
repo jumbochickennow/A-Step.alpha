@@ -8,11 +8,11 @@ import { seedAdminCatalog } from '../worker/catalog-seed';
 beforeEach(async () => {
   await applyD1Migrations(env.DB, env.TEST_MIGRATIONS);
   await seedAdminCatalog(env);
-  vi.stubGlobal('fetch', vi.fn(async () => Response.json({ success: true, hostname: 'www.astepimmigration.space', action: 'lead_download', challenge_ts: new Date().toISOString() })));
+  vi.stubGlobal('fetch', vi.fn(async () => Response.json({ success: true, hostname: 'astepimmigration.space', action: 'lead_download', challenge_ts: new Date().toISOString() })));
 });
 afterEach(() => vi.unstubAllGlobals());
 const localEnv = () => ({ ...env, EVENT_QUEUE: { send: vi.fn(async () => {}) } } as unknown as typeof env);
-const lead = () => new Request('https://www.astepimmigration.space/api/v1/leads', {
+const lead = () => new Request('https://astepimmigration.space/api/v1/leads', {
   method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
   body: JSON.stringify({ fullName: 'Test Reader', email: 'reader@example.org', guideId: 'q1', guideLanguage: 'en', locale: 'en', turnstileToken: crypto.randomUUID() }),
 });
@@ -28,7 +28,7 @@ describe('guide publication and download grants', () => {
     await env.DB.prepare('UPDATE guides SET published = 1 WHERE id = ?1').bind('q1').run();
     const response = await createGuideLead(lead(), localEnv(), ctx);
     const { downloadUrl } = await response.json<{ downloadUrl: string }>();
-    const request = () => new Request(`https://www.astepimmigration.space${downloadUrl}`);
+    const request = () => new Request(`https://astepimmigration.space${downloadUrl}`);
     await env.GUIDES_BUCKET.put('list-of-italian-universities.pdf', '%PDF-test');
     await env.DB.prepare('UPDATE guides SET published = 0 WHERE id = ?1').bind('q1').run();
     await expect(downloadGrant(request(), env)).rejects.toMatchObject({ status: 404 });
