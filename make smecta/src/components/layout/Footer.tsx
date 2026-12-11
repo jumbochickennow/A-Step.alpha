@@ -1,8 +1,11 @@
-import { Instagram, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
 import { localizedPath, useLocale } from '../../hooks/useLocale';
+import { CONTACT_EMAIL, SOCIAL_LABELS, SOCIAL_LINKS } from '../../lib/constants';
 import { cn } from '../../lib/utils';
+import { track } from '../../services/analytics';
+import { SocialIcon } from '../common/SocialIcon';
 import { Brand } from './Brand';
 
 export function Footer() {
@@ -23,17 +26,21 @@ export function Footer() {
             <Brand tone="light" />
             <p className="mt-5 max-w-[52ch] text-xs leading-relaxed text-white/90">{t('footer.body')}</p>
             <div className="mt-5 flex items-center gap-4 text-white" aria-label="Social media">
+              {SOCIAL_LINKS.map(({ id, href }) => (
+                <a
+                  key={id}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t('contact.direct.socialAria', { platform: SOCIAL_LABELS[id] })}
+                  onClick={() => track('social_click', { platform: id, source: 'footer' })}
+                  className="relative inline-grid size-10 place-items-center rounded-full text-white/85 before:absolute before:-inset-0.5 before:content-[''] hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <SocialIcon id={id} size={15} />
+                </a>
+              ))}
               <a
-                href="https://www.instagram.com/astep.immigrarion?igsi=ODNrbDFydmU5Nnhm"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="relative inline-grid size-10 place-items-center rounded-full text-white/85 before:absolute before:-inset-0.5 before:content-[''] hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                <Instagram size={15} aria-hidden="true" />
-              </a>
-              <a
-                href="mailto:contact@astepimmigration.space"
+                href={`mailto:${CONTACT_EMAIL}`}
                 aria-label="Email A-Step"
                 className="relative inline-grid size-10 place-items-center rounded-full text-white/85 before:absolute before:-inset-0.5 before:content-[''] hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >

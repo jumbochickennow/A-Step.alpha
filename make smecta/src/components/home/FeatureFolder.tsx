@@ -9,7 +9,7 @@ import type { FeatureFolderData } from './feature-folders';
 /**
  * One hero folder; the whole folder is a single link. Shapes come from the shared
  * `#hero-folder-back` / `#hero-folder-front` paths and `#hero-grain` pattern rendered once in HomeHero.
- * `copy` marks loop duplicates: they are never focusable (the caller also hides them from assistive tech).
+ * `copy` marks loop duplicates: out of the Tab order (the caller hides them from assistive tech) but still clickable.
  */
 export function FeatureFolder({ folder, copy = false }: { folder: FeatureFolderData; copy?: boolean }) {
   const { t } = useTranslation();
@@ -26,7 +26,7 @@ export function FeatureFolder({ folder, copy = false }: { folder: FeatureFolderD
       tabIndex={copy ? -1 : undefined}
       onMouseEnter={() => preloadPublicRoute(route)}
       onFocus={() => preloadPublicRoute(route)}
-      onClick={() => track('hero_folder_click', { feature: type, locale })}
+      onClick={() => track('hero_folder_click', { feature: type, locale, copy: String(copy) })}
     >
       <span className="folder__back">
         <svg viewBox="0 0 300 240" aria-hidden="true" focusable="false">

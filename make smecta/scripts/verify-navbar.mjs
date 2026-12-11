@@ -27,6 +27,8 @@ const navState = page => page.locator('.astep-navbar').evaluate(header => {
     lazyLogo: [...header.querySelectorAll('img')].some(img => img.loading === 'lazy'),
     switcher: getComputedStyle(header.querySelector('.navbar-languages')).backgroundColor,
     clipped: controls.some(el => { const b = el.getBoundingClientRect(); return b.left < 0 || b.right > innerWidth; }),
+    // Every visible control must sit inside the pill (a control spilling past its edge is clipped visually).
+    outsidePill: controls.filter(el => { const b = el.getBoundingClientRect(); return b.left < r.left - 0.5 || b.right > r.right + 0.5; }).map(el => el.textContent.trim() || el.getAttribute('aria-label')),
   };
 });
 
@@ -37,7 +39,7 @@ try {
     for (const [route, surface] of routes) {
       await page.goto(`${origin}${prefix(locale)}${route || '/'}`);
       await page.locator('main h1').waitFor();
-      for (const width of [1440, 1024, 768, 390, 320]) {
+      for (const width of [1440, 1280, 1024, 768, 390, 320]) {
         await page.setViewportSize({ width, height: 900 });
         await page.evaluate(() => scrollTo(0, 0));
         await page.waitForFunction(s => document.querySelector('.astep-navbar').dataset.surface === s, surface);
@@ -50,13 +52,16 @@ try {
         assert.equal(state.lazyLogo, false, `${at}: navbar logo must load eagerly`);
         assert.equal(state.switcher, 'rgba(26, 43, 74, 0.85)', `${at}: navy language pill`);
         assert.equal(state.clipped, false, `${at}: clipped controls`);
-        if (width >= 1024) assert.deepEqual(state.links, ['/guides', '/opportunities', '/resources', '/consultation'].map(p => `${prefix(locale)}${p}`), `${at}: desktop links`);
+        assert.deepEqual(state.outsidePill, [], `${at}: controls outside the pill`);
+        if (width >= 1024) assert.deepEqual(state.links, ['/guides', '/opportunities', '/resources', '/consultation', '/contact'].map(p => `${prefix(locale)}${p}`), `${at}: desktop links`);
         else assert.deepEqual(state.links, [], `${at}: desktop links hidden`);
       }
       if (route === '' || route === '/guides') {
         await page.setViewportSize({ width: 1440, height: 900 });
         await page.evaluate(() => scrollTo(0, 400));
         await page.waitForFunction(() => document.querySelector('.astep-navbar').dataset.surface === 'solid');
+        // Let the logo cross-fade finish before reading which logo is visible.
+        await page.waitForFunction(() => getComputedStyle(document.querySelector('.astep-navbar .brand-logo--blue')).opacity === '1').catch(() => {});
         assert.match((await navState(page)).logo, /logo-blue/, `${locale}${route}: blue logo once scrolled`);
       }
     }
@@ -92,5 +97,5 @@ try {
   await page.locator('header .navbar-languages button').filter({ hasText: /^EN$/ }).click();
   await page.waitForURL(`${origin}/consultation`);
   assert.deepEqual(errors, []);
-  console.log('NAVBAR PASS: 6 pages × 3 languages × 5 widths (glass/dark/solid surfaces, centred pill, 4 desktop links, eager logo matching the surface), scroll → solid, dark on Privacy/Terms/Unsubscribe/404, drawer with Contact, RTL slide, reduced motion, focus return, language switch.');
+  console.log('NAVBAR PASS: 6 pages × 3 languages × 6 widths (glass/dark/solid surfaces, centred pill, 5 desktop links, eager logo matching the surface), scroll → solid, dark on Privacy/Terms/Unsubscribe/404, drawer with Contact, RTL slide, reduced motion, focus return, language switch.');
 } finally { await browser.close(); }

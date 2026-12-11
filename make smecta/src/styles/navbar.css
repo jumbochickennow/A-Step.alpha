@@ -7,7 +7,8 @@
   transition:background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard);
 }
 @media (min-width:1024px) {
-  .navbar-pill { inset-block-start:22px; inset-inline:50% auto; height:56px; padding-inline:24px 6px; translate:-50% 0; }
+  /* max-content: an auto width at left:50% is capped at half the viewport, which the 5 links outgrow. */
+  .navbar-pill { inset-block-start:22px; inset-inline:50% auto; width:max-content; max-width:calc(100vw - 32px); height:56px; padding-inline:24px 6px; translate:-50% 0; }
   [dir='rtl'] .navbar-pill { translate:50% 0; }
 }
 /* 22% white (spec said 14%): measured navy-on-glass contrast over the real sky was 4.02:1 at 14%, 4.52:1 at 22%. */

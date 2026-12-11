@@ -6,6 +6,7 @@ declare global {
 
 export type AnalyticsEvent =
   | 'whatsapp_click'
+  | 'social_click'
   | 'hero_consultation_click'
   | 'hero_guides_click'
   | 'hero_folder_click'

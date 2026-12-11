@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'r
 import { useTranslation } from 'react-i18next';
 import { Button } from '../components/common/Button';
 import { Seo } from '../components/common/Seo';
+import { ContactDirect } from '../components/contact/ContactDirect';
 import { TurnstileWidget, isTurnstileEnabled, turnstileReservedClass } from '../components/common/TurnstileWidget';
 import { useLocale } from '../hooks/useLocale';
 import { useToast } from '../hooks/useToast';
@@ -166,6 +167,8 @@ export function Contact() {
           <h1 className="text-5xl font-extrabold tracking-tight md:text-6xl">{t('contact.title')}</h1>
           <p className="mx-auto mt-5 max-w-4xl text-sm leading-relaxed text-slate-600">{t('contact.body')}</p>
         </div>
+
+        <ContactDirect />
 
         <div className="relative mx-auto mt-8 max-w-[640px]">
           <form onSubmit={submit} noValidate className="relative z-10 rounded-lg bg-[#f7f7f7] p-6 shadow-[0_16px_36px_rgb(15_23_42/0.1)] md:p-9">

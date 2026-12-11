@@ -44,13 +44,32 @@ export function countryChipValue(country: string | null | undefined): (typeof CO
   return COUNTRIES.find((item) => item.toLowerCase() === country?.trim().toLowerCase()) ?? null;
 }
 
+/** A-Step WhatsApp number: E.164 for links and schema.org, spaced for display (wrap in <bdi dir="ltr">). */
+export const WHATSAPP_NUMBER = '+213561426478';
+export const WHATSAPP_DISPLAY = '+213 561 42 64 78';
+export const CONTACT_EMAIL = 'contact@astepimmigration.space';
+
+export type SocialPlatform = 'instagram' | 'tiktok' | 'facebook';
+export interface SocialLink { id: SocialPlatform; href: string }
+/**
+ * Official A-Step profiles, the single source for the footer, the contact page and schema.org sameAs.
+ * Only confirmed https URLs without tracking parameters; a platform with no URL is left out and renders nothing.
+ */
+export const SOCIAL_LINKS: readonly SocialLink[] = [
+  { id: 'instagram', href: 'https://www.instagram.com/astep.immigration/' },
+  { id: 'tiktok', href: 'https://www.tiktok.com/@astep.immigration' },
+  // The trailing number is the Facebook page ID, not a tracking parameter.
+  { id: 'facebook', href: 'https://www.facebook.com/people/A-Step-Immigration-Space/61597173355830/' },
+];
+export const SOCIAL_LABELS: Record<SocialPlatform, string> = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook' };
+
 /**
  * Builds an encoded https://wa.me deep link for the configured A-Step number,
  * falling back to the default number when the env value is missing/malformed.
  */
 export function whatsappHref(message: string): string {
   const digits = import.meta.env.VITE_WHATSAPP_NUMBER?.replace(/\D/g, '') ?? '';
-  const number = digits.length >= 8 ? digits : '213783145805';
+  const number = digits.length >= 8 ? digits : WHATSAPP_NUMBER.slice(1);
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
