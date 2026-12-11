@@ -6,6 +6,7 @@
   "nav": {
     "home": "Home",
     "guides": "Free Guides",
+    "guidesShort": "Guides",
     "opportunities": "Opportunities",
     "contact": "Contact",
     "resources": "Resources",
@@ -40,39 +41,41 @@
     "metaTitle": "A-Step | Study and immigration guidance for Algerian students",
     "metaDescription": "Free guides, current opportunities and personal guidance for Algerian students planning their journey abroad.",
     "hero": {
-      "eyebrow": "Student Visa  ·  Work Visa  ·  Immigration",
-      "title": "Your Immigration Path handled properly",
+      "eyebrow": "Official sources only · No false visa guarantees",
+      "titleLine1": "Everything for your",
+      "titleLine2": "first step abroad,",
+      "titleLine3": "in one place",
+      "subline": "A-Step is an independent immigration platform that assists students to study abroad via consultation, resources, and free guides",
       "freeGuides": "Free Guides",
-      "consultationServices": "Consultation Services",
       "trust": {
-        "certified": "Certified Information",
-        "tracking": "Immigration Tracking",
-        "algerian": "100% Algerian",
-        "flexible": "Flexible Appointments"
+        "certified": "Certified information",
+        "tracking": "Application tracking",
+        "destinations": "6 Destinations",
+        "flexible": "Flexible appointments"
       },
-      "titleStart": "Your immigration path",
-      "titleAccent": "simplified properly.",
-      "body": "Clear resources, current opportunities and one-to-one support for studying and building a future abroad.",
       "primary": "Book a consultation",
       "secondary": "Browse free guides",
-      "visualAlt": "Traveller holding a phone showing A-Step services"
-    },
-    "intro": {
-      "eyebrow": "Begin with clarity",
-      "title": "Seven routes. Different files, different calendars.",
-      "body": "Each route runs on its own official platform with its own hard requirements. We help tailor those guides to your path.",
-      "guides": "Free guides and resources",
-      "sessions": "Sessions and webinars",
-      "consulting": "Consultation and preparation",
-      "items": {
-        "documents": "Document Checklists",
-        "database": "Comprehensive Database",
-        "college": "College Selection",
-        "route": "Knowing Your Route",
-        "consultation": "Consultation Services",
-        "interview": "Visa Interview Preparation"
-      },
-      "cta": "Explore Free Guides"
+      "folders": {
+        "regionLabel": "A-Step services",
+        "open": "Open",
+        "aria": "{{title}} — {{meta}}",
+        "guides": {
+          "title": "Guides",
+          "meta": "6 countries · EN/FR/AR"
+        },
+        "resources": {
+          "title": "Resources",
+          "meta": "Templates & webinars"
+        },
+        "consultation": {
+          "title": "Consultation",
+          "meta": "1-on-1 · from 8,000 DA"
+        },
+        "opportunities": {
+          "title": "Opportunities",
+          "meta": "Live deadlines calendar"
+        }
+      }
     },
     "story": {
       "eyebrow": "Why A-Step exists",

@@ -1,0 +1,163 @@
+/* Home hero: sky, headline, looping feature folders, CTAs, trust row. CSS-only motion (transform/opacity). */
+.home-hero { position:relative; isolation:isolate; overflow:clip; padding-block:84px 56px; background:var(--bg); color:#fff; text-align:center; }
+.hero-defs { position:absolute; width:0; height:0; overflow:hidden; }
+.home-hero__sky { position:absolute; inset:0 0 auto; z-index:-2; height:92%; }
+.home-hero__sky img { width:100%; height:100%; object-fit:cover; object-position:center top; }
+.home-hero__fade { position:absolute; inset:auto 0 0; z-index:-1; height:60%; background:linear-gradient(to bottom, rgb(19 24 34 / 0) 0%, rgb(19 24 34 / .85) 55%, var(--bg) 80%); }
+.home-hero__content { position:relative; width:min(100% - 48px, 1200px); margin-inline:auto; }
+
+.home-hero__eyebrow { display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border:1px solid rgb(255 255 255 / .7); border-radius:var(--r-full); background:rgb(255 255 255 / .06); font-size:12px; font-weight:500; line-height:1.35; }
+.home-hero__title { margin-top:16px; font-size:clamp(2.25rem, 10.5vw, 2.75rem); font-weight:600; line-height:1.04; letter-spacing:-.04em; }
+[dir='rtl'] .home-hero__title { letter-spacing:0; line-height:1.25; }
+.hero-line--fade { color:rgb(255 255 255 / .6); }
+@supports ((-webkit-background-clip:text) or (background-clip:text)) {
+  .hero-line--fade { color:transparent; background:linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / .55) 55%, rgb(255 255 255 / .25) 100%); -webkit-background-clip:text; background-clip:text; }
+}
+.home-hero__subline { max-width:334px; margin-inline:auto; color:rgb(255 255 255 / .9); font-size:15px; line-height:1.55; }
+.home-hero__ctas { display:flex; flex-direction:column; gap:12px; margin-top:28px; }
+.home-hero .kinetic-trust-item { --rise:16px; }
+.home-hero__ctas + ul { margin-top:40px; }
+
+/* ---------- Folder loop ---------- */
+.hero-loop {
+  --s:.76; --folder-w:228px; --folder-h:182px; --gap:28px; --loop-duration:46s;
+  position:relative; z-index:1; margin-top:-16px; padding-block:32px 52px; overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+@supports (overflow:clip) { .hero-loop { overflow-x:clip; overflow-y:visible; } }
+.hero-loop__track { display:flex; width:max-content; animation:hero-loop var(--loop-duration) linear infinite; will-change:transform; }
+@media (hover:hover) { .hero-loop:hover .hero-loop__track { animation-play-state:paused; } }
+.hero-loop:focus-within .hero-loop__track,.hero-loop[data-touching] .hero-loop__track { animation-play-state:paused; }
+[dir='rtl'] .hero-loop__track { animation-name:hero-loop-rtl; }
+@keyframes hero-loop { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@keyframes hero-loop-rtl { from { transform:translateX(0); } to { transform:translateX(50%); } }
+/* Two equal groups (trailing gap included), so -50% lands exactly on the copy. */
+.hero-loop__group { display:flex; align-items:flex-start; gap:var(--gap); margin:0; padding:0; padding-inline-end:var(--gap); list-style:none; }
+.hero-loop__group > li:nth-child(4n+2) { margin-top:18px; }
+.hero-loop__group > li:nth-child(4n+4) { margin-top:12px; }
+.hero-loop__group > li:nth-child(4n+1) .folder { --tilt:-3deg; }
+.hero-loop__group > li:nth-child(4n+2) .folder { --tilt:2deg; }
+.hero-loop__group > li:nth-child(4n+3) .folder { --tilt:-2deg; }
+.hero-loop__group > li:nth-child(4n+4) .folder { --tilt:3deg; }
+
+/* ---------- Folder ---------- */
+.folder[data-type='guides'] { --base:#1565c0; --back:#104f96; --ink:#0d1527; --on:#fff; }
+.folder[data-type='resources'] { --base:#1e88e5; --back:#176ab3; --ink:#f5f7fa; --on:#0d1527; }
+.folder[data-type='consultation'] { --base:#1a2b4a; --back:#14223a; --ink:#e53935; --on:#fff; }
+.folder[data-type='opportunities'] { --base:#cc3a35; --back:#9f2d29; --ink:#0d1527; --on:#fff; }
+.folder {
+  --tilt:0deg; --lift:0px;
+  position:relative; isolation:isolate; display:block; width:var(--folder-w); height:var(--folder-h);
+  border-radius:16px; color:var(--on); text-decoration:none; outline:none; perspective:900px;
+  transform:translateY(var(--lift)) rotate(var(--tilt)); transition:transform 320ms var(--ease-out-expo);
+}
+.folder__back svg,.folder__front > svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.folder__emblem svg { display:block; width:100%; height:100%; }
+.folder__back { position:absolute; inset:0; filter:drop-shadow(0 22px 26px rgb(4 8 18 / .45)); }
+.folder__back .folder__tone { fill:var(--back); }
+.folder__front .folder__tone { fill:var(--base); }
+.folder__sheen { fill:url(#hero-sheen); }
+.folder__grain { fill:url(#hero-grain); mix-blend-mode:overlay; opacity:.9; }
+.folder__tab-logo { position:absolute; inset-block-start:calc(5px * var(--s)); inset-inline-end:calc(22px * var(--s)); width:calc(44px * var(--s)); height:auto; opacity:.9; }
+.folder__sheet {
+  position:absolute; inset-inline:calc(26px * var(--s)); inset-block-start:calc(48px * var(--s)); height:calc(120px * var(--s));
+  display:flex; justify-content:flex-end; padding:calc(10px * var(--s)) calc(14px * var(--s));
+  border-radius:10px; background:#fbfbf8; box-shadow:0 -1px 0 rgb(0 0 0 / .05), 0 6px 14px rgb(0 0 0 / .18);
+  color:#0d1527; font-size:12px; font-weight:600; line-height:1;
+  transform:translateY(calc(24px * var(--s))); transition:transform 320ms var(--ease-out-expo);
+}
+.folder__sheet span { display:inline-flex; align-items:center; gap:4px; opacity:0; transition:opacity var(--motion-base) var(--ease-standard) 60ms; }
+.folder__front { position:absolute; inset:calc(48px * var(--s)) 0 0; transform-origin:50% 100%; transition:transform 320ms var(--ease-out-expo); }
+.folder__front > svg { inset:calc(-48px * var(--s)) 0 0; height:calc(100% + 48px * var(--s)); }
+.folder__index { position:absolute; inset-block-start:calc(12px * var(--s)); inset-inline-start:calc(20px * var(--s)); font-size:11px; font-weight:600; letter-spacing:.06em; line-height:1; opacity:.7; }
+.folder__emblem { position:absolute; inset-block-start:calc(34px * var(--s)); inset-inline-end:calc(26px * var(--s)); width:calc(92px * var(--s)); height:calc(92px * var(--s)); color:var(--ink); opacity:.85; }
+.folder__label { position:absolute; inset-inline-start:calc(20px * var(--s)); inset-block-end:calc(18px * var(--s)); text-align:start; }
+.folder__label b { display:block; font-size:19px; font-weight:600; letter-spacing:-.02em; line-height:1.2; }
+.folder__label small { display:block; margin-top:4px; font-size:12px; font-weight:500; opacity:.85; }
+[dir='rtl'] .folder__label b { letter-spacing:0; }
+/* RTL mirrors shapes and emblems only, never text. */
+[dir='rtl'] .folder__back svg,[dir='rtl'] .folder__front > svg,[dir='rtl'] .folder__emblem svg { transform:scaleX(-1); }
+
+/* Open: hover on fine pointers, and keyboard focus. Touch gets press feedback only; a tap navigates. */
+.folder:focus-visible { --lift:-10px; --tilt:0deg; box-shadow:0 0 0 3px #fff, 0 0 0 6px var(--blue-text); }
+.folder:focus-visible .folder__front { transform:rotateX(-24deg); }
+.folder:focus-visible .folder__sheet { transform:translateY(calc(-38px * var(--s))); }
+.folder:focus-visible .folder__sheet span { opacity:1; }
+@media (hover:hover) {
+  .folder:hover { --lift:-10px; --tilt:0deg; }
+  .folder:hover .folder__front { transform:rotateX(-24deg); }
+  .folder:hover .folder__sheet { transform:translateY(calc(-38px * var(--s))); }
+  .folder:hover .folder__sheet span { opacity:1; }
+}
+@media (hover:none) { .folder:active { scale:.98; } }
+
+/* ---------- Entrance: only while .home-hero--intro is set (first Home render of the tab) ---------- */
+@keyframes hero-rise { from { opacity:0; transform:translateY(var(--rise, 14px)); } to { opacity:1; transform:none; } }
+@keyframes hero-pop { 0% { opacity:0; transform:translateY(46px) scale(.86); } 70% { opacity:1; transform:translateY(-6px) scale(1.02); } 100% { opacity:1; transform:none; } }
+/* `backwards` (not `both`) so hover transforms work again once the entrance has finished. */
+.home-hero--intro .home-hero__eyebrow { animation:hero-rise 600ms var(--ease-out-expo) backwards; }
+.home-hero--intro .home-hero__title { --rise:18px; animation:hero-rise 650ms var(--ease-out-expo) 90ms backwards; }
+.home-hero--intro .hero-loop__track { animation-delay:900ms; }
+.home-hero--intro .hero-loop__group > li { animation:hero-pop 720ms var(--ease-out-expo) backwards; animation-delay:calc(420ms + var(--n) * 90ms); }
+.hero-loop__group > li:nth-child(2) { --n:1; }
+.hero-loop__group > li:nth-child(3) { --n:2; }
+.hero-loop__group > li:nth-child(4) { --n:3; }
+.hero-loop__group > li:nth-child(5) { --n:4; }
+.hero-loop__group > li:nth-child(6) { --n:5; }
+.hero-loop__group > li:nth-child(7) { --n:6; }
+.hero-loop__group > li:nth-child(8) { --n:7; }
+.hero-loop__group > li { --n:0; }
+.home-hero--intro .home-hero__subline { animation:hero-rise 600ms var(--ease-out-expo) 820ms backwards; }
+.home-hero--intro .home-hero__ctas > :first-child { animation:hero-rise 600ms var(--ease-out-expo) 900ms backwards; }
+.home-hero--intro .home-hero__ctas > :last-child { animation:hero-rise 600ms var(--ease-out-expo) 960ms backwards; }
+.home-hero--intro .kinetic-trust-item { animation:hero-rise var(--motion-slow) var(--ease-out-expo) backwards; animation-delay:calc(1040ms + var(--n) * 60ms); }
+.kinetic-trust-item { --n:0; }
+.kinetic-trust-item:nth-child(2) { --n:1; }
+.kinetic-trust-item:nth-child(3) { --n:2; }
+.kinetic-trust-item:nth-child(4) { --n:3; }
+
+/* ---------- Tablet ---------- */
+@media (min-width:641px) {
+  .home-hero { padding-top:112px; }
+  .home-hero__eyebrow { font-size:14px; }
+  .home-hero__title { font-size:clamp(2.75rem, 6.7vw, 6rem); line-height:1; }
+  /* Cairo runs taller than Latin: a smaller size keeps three lines and room for diacritics. */
+  [dir='rtl'] .home-hero__title { font-size:clamp(2.5rem, 5.4vw, 4.75rem); line-height:1.15; }
+  .hero-line { display:block; }
+  .home-hero--intro .home-hero__title { animation:none; }
+  .home-hero--intro .hero-line { animation:hero-rise 650ms var(--ease-out-expo) backwards; --rise:18px; }
+  .home-hero--intro .hero-line:nth-child(1) { animation-delay:90ms; }
+  .home-hero--intro .hero-line:nth-child(2) { animation-delay:180ms; }
+  .home-hero--intro .hero-line:nth-child(3) { animation-delay:270ms; }
+  .hero-loop { --s:.88; --folder-w:264px; --folder-h:211px; --gap:40px; --loop-duration:54s; margin-top:-20px; }
+  .folder__label b { font-size:21px; }
+  .home-hero__subline { max-width:600px; font-size:18px; line-height:1.5; }
+  .home-hero__ctas { flex-direction:row; flex-wrap:wrap; justify-content:center; margin-top:32px; }
+  .home-hero__ctas + ul { margin-top:64px; }
+}
+@media (max-width:640px) { .home-hero__ctas > * { width:100%; } }
+
+/* ---------- Desktop ---------- */
+@media (min-width:1024px) {
+  .home-hero { min-height:clamp(960px, 100svh, 1120px); padding-top:128px; }
+  .hero-loop { --s:1; --folder-w:300px; --folder-h:240px; --gap:56px; --loop-duration:64s; margin-top:-24px; }
+  .folder__label b { font-size:24px; }
+  .folder__label small { font-size:13px; }
+  .home-hero__ctas + ul { margin-top:72px; }
+}
+
+/* ---------- Reduced motion: final state, no loop; the four real folders only ---------- */
+@media (prefers-reduced-motion:reduce) {
+  .home-hero--intro * { animation:none !important; }
+  .hero-loop__track { display:block; width:auto; animation:none !important; will-change:auto; }
+  .hero-loop__group[aria-hidden='true'],.hero-loop__group > li[data-copy] { display:none; }
+  .hero-loop__group { flex-wrap:wrap; justify-content:center; padding-inline-end:0; }
+  .hero-loop { -webkit-mask-image:none; mask-image:none; }
+  .folder,.folder * { transition:none !important; }
+}
+@media (prefers-reduced-motion:reduce) and (max-width:640px) {
+  .hero-loop { overflow-x:auto; scroll-snap-type:x mandatory; padding-inline:24px; scroll-padding-inline:24px; }
+  .hero-loop__group { flex-wrap:nowrap; justify-content:flex-start; width:max-content; }
+  .hero-loop__group > li { scroll-snap-align:center; }
+}

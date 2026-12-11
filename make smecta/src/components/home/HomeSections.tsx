@@ -8,34 +8,6 @@ import { WhatsAppCTA } from '../common/WhatsAppCTA';
 import { HelpIcon, HonestIcon, PlanIcon, YouIcon } from './WhyIcons';
 import '../../styles/home-why.css';
 
-export function IntroSection() {
-  const { t } = useTranslation();
-  const { locale } = useLocale();
-  const items = ['documents', 'database', 'college', 'route', 'consultation', 'interview'] as const;
-  return (
-    <section className="reveal container-shell grid min-w-0 items-center gap-10 py-8 md:gap-14 md:py-12 lg:grid-cols-[0.88fr_1.12fr] lg:py-16">
-      <div className="min-w-0">
-        <h2 className="max-w-[17ch] text-3xl font-extrabold leading-[1.08] md:text-4xl">{t('home.intro.title')}</h2>
-        <p className="mt-5 max-w-[58ch] text-sm leading-relaxed text-brand-coral">{t('home.intro.body')}</p>
-        <div className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
-          {items.map((item) => (
-            <div key={item} className="flex items-center gap-2 text-sm font-medium text-white">
-              <Check size={14} aria-hidden="true" />
-              <span>{t(`home.intro.items.${item}`)}</span>
-            </div>
-          ))}
-        </div>
-        <Link to={localizedPath('/guides', locale)} className={buttonStyles('primary', 'mt-8 rounded-full px-6')}>{t('home.intro.cta')}</Link>
-      </div>
-      <div className="relative mx-auto w-full min-w-0 max-w-[440px]">
-        {/* Soft glow as a radial gradient: no filter: blur() layer to rasterize on scroll. */}
-        <div className="absolute inset-0 bg-[radial-gradient(closest-side,rgb(14_123_229/0.16),transparent)]" aria-hidden="true" />
-        <img src="/assets/home/traveller.webp" srcSet="/assets/home/traveller-480.webp 480w, /assets/home/traveller.webp 743w" sizes="(min-width: 1024px) 440px, min(100vw - 40px, 440px)" width="743" height="955" alt={t('home.hero.visualAlt')} loading="lazy" decoding="async" className="relative mx-auto aspect-[743/955] h-auto w-full" />
-      </div>
-    </section>
-  );
-}
-
 export function StorySection() {
   const { t } = useTranslation();
   const { locale } = useLocale();
