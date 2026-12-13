@@ -76,7 +76,6 @@
 .folder__sheet span { display:inline-flex; align-items:center; gap:4px; opacity:0; transition:opacity var(--motion-base) var(--ease-standard) 60ms; }
 .folder__front { position:absolute; inset:calc(48px * var(--s)) 0 0; transform-origin:50% 100%; transition:transform 320ms var(--ease-out-expo); }
 .folder__front > svg { inset:calc(-48px * var(--s)) 0 0; height:calc(100% + 48px * var(--s)); }
-.folder__index { position:absolute; inset-block-start:calc(12px * var(--s)); inset-inline-start:calc(20px * var(--s)); font-size:11px; font-weight:600; letter-spacing:.06em; line-height:1; opacity:.7; }
 .folder__emblem { position:absolute; inset-block-start:calc(34px * var(--s)); inset-inline-end:calc(26px * var(--s)); width:calc(92px * var(--s)); height:calc(92px * var(--s)); color:var(--ink); opacity:.85; }
 .folder__label { position:absolute; inset-inline-start:calc(20px * var(--s)); inset-block-end:calc(18px * var(--s)); text-align:start; }
 .folder__label b { display:block; font-size:19px; font-weight:600; letter-spacing:-.02em; line-height:1.2; }
